@@ -75,15 +75,28 @@ export function renderNavigationLinks(nav, config, activePageId) {
   });
   const closeAll = () => dropdowns.forEach(dropdown => dropdown.close());
   const media = ownerDocument.defaultView?.matchMedia('(max-width: 820px)');
+  let previousMobile = media?.matches;
+  let navHadFocus = nav.contains(ownerDocument.activeElement);
+  nav.addEventListener('focusin', () => { navHadFocus = true; }, { signal: controller.signal });
+  nav.addEventListener('focusout', event => {
+    // CSS can hide the focused link before the media-query callback runs.
+    if (!nav.contains(event.relatedTarget) && media?.matches === previousMobile) navHadFocus = false;
+  }, { signal: controller.signal });
   media?.addEventListener('change', () => {
-    // Capture focus before hiding its submenu; browsers otherwise reset it to body.
-    const hadFocus = nav.contains(ownerDocument.activeElement);
+    const hadFocus = navHadFocus;
+    previousMobile = media.matches;
+    navHadFocus = false;
     closeAll();
     if (!hadFocus) return;
-    const target = media.matches
-      ? ownerDocument.querySelector('.site-mobile-toggle')
-      : ownerDocument.querySelector('nav.nav .site-nav-toggle.active, nav.nav a.active') || ownerDocument.querySelector('nav.nav a, nav.nav button');
-    target?.focus({ preventScroll: true });
+    // Wait for the mobile shell's own breakpoint handler to finish moving the logo
+    // and closing the drawer before focusing the now-visible navigation.
+    ownerDocument.defaultView.requestAnimationFrame(() => {
+      if (controller.signal.aborted) return;
+      const target = media.matches
+        ? ownerDocument.querySelector('.site-mobile-toggle')
+        : ownerDocument.querySelector('nav.nav .site-nav-toggle.active, nav.nav a.active') || ownerDocument.querySelector('nav.nav a, nav.nav button');
+      target?.focus({ preventScroll: true });
+    });
   }, { signal: controller.signal });
   const renderer = {
     closeAll,
