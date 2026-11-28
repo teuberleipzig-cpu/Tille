@@ -1,0 +1,45 @@
+{
+  "pages": [
+    {
+      "route": "/index.html?month=2026-11",
+      "brokenImages": []
+    },
+    {
+      "route": "/contact.html",
+      "brokenImages": []
+    },
+    {
+      "route": "/feedback.html",
+      "brokenImages": []
+    },
+    {
+      "route": "/about.html",
+      "brokenImages": []
+    },
+    {
+      "route": "/history.html",
+      "brokenImages": []
+    },
+    {
+      "route": "/news.html",
+      "brokenImages": []
+    },
+    {
+      "route": "/news/distillery-news-test/",
+      "brokenImages": []
+    },
+    {
+      "route": "/events/fm-1c359311-79ac-4bea-ad63-b5d29e01558f/",
+      "brokenImages": []
+    },
+    {
+      "route": "/events/2014-11-04-krasscore-pres-rockstah/",
+      "brokenImages": []
+    },
+    {
+      "route": "/gallery.html",
+      "brokenImages": []
+    }
+  ],
+  "errors": []
+}

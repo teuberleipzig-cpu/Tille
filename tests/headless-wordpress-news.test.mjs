@@ -82,9 +82,9 @@ const currentShellContracts = [
   /<link rel="icon" href="\/assets\/distillery-d\.svg" type="image\/svg\+xml">/,
   /<img src="assets\/distillery-logo\.svg" alt="Distillery">/,
   /<style>\.logo\{margin-left:0\}<\/style>/,
-  /mobile-navigation\.css\?v=mobile-navigation-7/,
+  /mobile-navigation\.css\?v=mobile-navigation-9/,
   /mobile-foundation\.css\?v=mobile-foundation-4/,
-  /site-navigation\.js\?v=site-navigation-8/
+  /site-navigation\.js\?v=site-navigation-10/
 ];
 const staleShellContracts = /href="favicon\.svg"|distillery-logo\.png|mobile-navigation-[2-6]|mobile-foundation-2|site-navigation-[5-7]/;
 
@@ -129,7 +129,7 @@ test('committed public output is fixture-free', async () => {
     await assert.rejects(() => readFile(new URL(`../news/${slug}/index.html`, import.meta.url)));
   }
 });
-test('legacy and canonical overview share one generated shell', async () => { const legacy = await readFile(new URL('../news.html', import.meta.url), 'utf8'), canonical = await readFile(new URL('../news/index.html', import.meta.url), 'utf8'); assert.match(legacy, /data-site-page="news"/); assert.match(canonical, /data-site-page="news"/); assert.match(legacy, /site-navigation-8/); assert.match(canonical, /site-navigation-8/); assert.match(legacy, /mobile-foundation-4/); assert.match(canonical, /mobile-foundation-4/); });
+test('legacy and canonical overview share one generated shell', async () => { const legacy = await readFile(new URL('../news.html', import.meta.url), 'utf8'), canonical = await readFile(new URL('../news/index.html', import.meta.url), 'utf8'); assert.match(legacy, /data-site-page="news"/); assert.match(canonical, /data-site-page="news"/); assert.match(legacy, /site-navigation-10/); assert.match(canonical, /site-navigation-10/); assert.match(legacy, /mobile-foundation-4/); assert.match(canonical, /mobile-foundation-4/); });
 test('committed and generated News shells keep branding and cache parity', async () => {
   const shells = [
     await readFile(new URL('../news.html', import.meta.url), 'utf8'),

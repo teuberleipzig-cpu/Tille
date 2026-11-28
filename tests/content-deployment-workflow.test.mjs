@@ -30,7 +30,7 @@ test('single staging ref capture feeds gates and composition before Buildx or pu
   assert.match(compose, /--environment staging --code-sha "\$CODE_SHA"/);
   assert.match(compose, /--content-ref content\/staging --content-sha "\$CONTENT_SHA"/);
   assert.match(compose, /node scripts\/content\/prepare-deployment-report.mjs/);
-  for (const later of ['docker/setup-buildx-action', 'Log in to GHCR', 'Build and push', 'Reload container on vps03']) {
+  for (const later of ['docker/setup-buildx-action', 'Log in to GHCR', 'Build and push', 'Reload container on containerhost01 (test)']) {
     assert.ok(workflow.indexOf('Compose and verify staging context') < workflow.indexOf(later));
   }
 });
@@ -47,13 +47,13 @@ test('composed context, composer artifact tag, staging aliases and digest output
 });
 
 test('staging SSH uses the current container host; E2E uses both pre-build probe hashes after reload', () => {
-  const ssh = step('Reload container on vps03');
+  const ssh = step('Reload container on containerhost01 (test)');
   for (const value of ['host: containerhost01.distillery.de', 'username: deploy-www-test-distillery', 'script: /usr/local/sbin/deploy-www-test-distillery.sh']) assert.ok(ssh.includes(value));
   const e2e = step('Verify deployed code content and staging security');
   assert.match(e2e, /needs.build.outputs.code_probe_sha256/);
   assert.match(e2e, /needs.build.outputs.content_probe_sha256/);
   assert.match(e2e, /node scripts\/content\/verify-staging-deployment.mjs/);
-  assert.ok(workflow.indexOf('Reload container on vps03') < workflow.indexOf('Verify deployed code content and staging security'));
+  assert.ok(workflow.indexOf('Reload container on containerhost01 (test)') < workflow.indexOf('Verify deployed code content and staging security'));
   assert.match(workflow, /ref: \$\{\{ needs.build.outputs.code_sha \}\}/);
 });
 

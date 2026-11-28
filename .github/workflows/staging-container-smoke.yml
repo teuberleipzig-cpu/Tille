@@ -112,6 +112,9 @@ jobs:
       - name: Test feedback and privacy facts without external submission
         run: node --test tests/feedback-privacy.test.mjs tests/public-headings.test.mjs tests/public-seo-foundation.test.mjs
 
+      - name: Test public navigation and page controls without external requests
+        run: node --test tests/site-navigation.test.mjs tests/navigation-links.test.mjs tests/mobile-navigation.test.mjs tests/public-logo.test.mjs tests/page-controls.test.mjs
+
       - name: Test positive public webroot contract
         run: node --test tests/public-webroot.test.mjs
 
