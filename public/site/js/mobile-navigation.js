@@ -1,4 +1,4 @@
-import { renderNavigationLinks } from './navigation-links.js?v=navigation-links-1';
+import { renderNavigationLinks } from './navigation-links.js?v=navigation-links-2';
 
 const ROOT_READY_CLASS = 'mobile-navigation-ready';
 const BODY_OPEN_CLASS = 'site-mobile-navigation-open';

@@ -15,6 +15,7 @@ header.logo .site-home-link:focus-visible{outline:3px solid #e49a78;outline-offs
 .site-back-to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:flex;width:48px;height:48px;align-items:center;justify-content:center;padding:0;border:2px solid #fff;border-radius:0;background:#000;color:#fff;font:700 28px/1 Arial,Helvetica,sans-serif;cursor:pointer}
 .site-back-to-top:hover{background:#333}
 .site-back-to-top:focus-visible{outline:3px solid #e49a78;outline-offset:3px}
+.month-picker-overlay{z-index:80}
 .page > .main{padding-bottom:max(80px,calc(64px + env(safe-area-inset-bottom)))}
 @media(min-width:821px){
   .main > .nav{position:sticky;top:0;z-index:10;padding-top:12px;padding-bottom:8px;background:#fff}

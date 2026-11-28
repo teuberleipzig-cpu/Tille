@@ -156,11 +156,11 @@ test('mobile foundation covers forms, residents, gallery and focus visibility', 
 test('all public navigation pages use consistent cache versions', async () => {
   for (const name of publicPages) {
     const html = await readFile(new URL(name, root), 'utf8');
-    assert.match(html, /site-navigation\.js\?v=site-navigation-9/);
-    assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-8]/);
-    assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-8/);
+    assert.match(html, /site-navigation\.js\?v=site-navigation-10/);
+    assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-9](?!\d)/);
+    assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-9/);
     assert.match(html, /mobile-foundation\.css\?v=mobile-foundation-4/);
     assert.doesNotMatch(html, /mobile-foundation\.css\?v=mobile-foundation-[1-3]/);
   }
-  assert.match(owner, /mobile-navigation\.js\?v=mobile-navigation-6/);
+  assert.match(owner, /mobile-navigation\.js\?v=mobile-navigation-7/);
 });
