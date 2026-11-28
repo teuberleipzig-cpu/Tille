@@ -91,8 +91,7 @@ async function check(name, fn) {
       else await page.locator('.site-mobile-overlay').tap({ position: { x: 5, y: 150 } });
       assert.equal(await menu().locator('.site-nav-toggle').getAttribute('aria-expanded'), 'false');
     });
-    await check('drawer-focus-loop', async () => {
-      if (width > 820) return;
+    if (width < 821) await check('drawer-focus-loop', async () => {
       await goto('/contact.html'); await openDrawer();
       assert.equal(await active(), 'site-mobile-close');
       await page.keyboard.press('Shift+Tab');

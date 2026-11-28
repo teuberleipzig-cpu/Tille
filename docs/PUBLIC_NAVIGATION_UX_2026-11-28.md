@@ -1,6 +1,9 @@
 # Public navigation UX — first implementation package
 
-Status: prepared for review on 2026-11-28. Browser acceptance is still open.
+Status: browser acceptance completed on 2026-11-28 with three findings fixed.
+See [the browser acceptance report](PUBLIC_NAVIGATION_BROWSER_ACCEPTANCE_2026-11-28.md)
+for the revised code/content pair, screenshots, preservation checks and limitations.
+The implementation notes below retain the original preparation history.
 
 ## Scope
 
