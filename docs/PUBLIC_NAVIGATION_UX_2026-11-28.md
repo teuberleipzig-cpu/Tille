@@ -44,6 +44,8 @@ This companion change is required because composition overlays generated content
 
 The focused local suites cover navigation configuration, Contact/Feedback grouping, disabled pages, link destinations, logo integrity, page-control idempotence, reduced motion, Event/News/Resident generation, Gallery, WordPress pages, public webroot, headings, SEO and the existing Feedback form contract. The existing PR smoke workflow now also runs the public navigation and page-control suites. Its permissions and deployment triggers are unchanged.
 
+The first PR CI run exposed a pre-existing test mismatch: `tests/content-deployment-workflow.test.mjs` still selected the display name `Reload container on vps03`, although the unchanged deployment workflow already names that step `Reload container on containerhost01 (test)`. Three name references in the test were aligned. All host, user, script, SHA, ordering and post-deploy verification assertions remain in place; the deployment workflow itself is unchanged.
+
 ```sh
 node --test tests/navigation-links.test.mjs tests/site-navigation.test.mjs tests/mobile-navigation.test.mjs tests/public-logo.test.mjs tests/page-controls.test.mjs tests/public-headings.test.mjs tests/feedback-privacy.test.mjs tests/event-seo.test.mjs tests/headless-wordpress-news.test.mjs tests/public-seo-foundation.test.mjs tests/wordpress-pages.test.mjs tests/public-webroot.test.mjs tests/resident-seo.test.mjs tests/news-visual-design.test.mjs tests/gallery.test.mjs
 git diff --check
