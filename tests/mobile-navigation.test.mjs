@@ -9,6 +9,7 @@ const root = new URL('../', import.meta.url);
 const config = normalizeSiteNavigation(JSON.parse(await readFile(new URL('public/site/data/site-navigation.json', root), 'utf8')));
 const owner = await readFile(new URL('assets/site-navigation.js', root), 'utf8');
 const mobile = await readFile(new URL('public/site/js/mobile-navigation.js', root), 'utf8');
+const links = await readFile(new URL('public/site/js/navigation-links.js', root), 'utf8');
 const css = await readFile(new URL('assets/mobile-navigation.css', root), 'utf8');
 const foundation = await readFile(new URL('assets/mobile-foundation.css', root), 'utf8');
 const publicPages = ['404.html','about.html','contact.html','datenschutz.html','event.html','feedback-thanks.html','feedback.html','gallery.html','history.html','impressum.html','index.html','news.html','news/index.html','resident-releases.html','residents.html'];
@@ -49,7 +50,8 @@ test('drawer readiness is fail-safe and initialization is idempotent', () => {
 
 test('hamburger and drawer expose required accessibility controls', () => {
   assert.match(mobile, /for \(let line = 0; line < 3; line \+= 1\) toggle\.append\(document\.createElement\('span'\)\)/);
-  for (const value of ['aria-label', 'aria-expanded', 'aria-controls', 'aria-hidden', 'aria-current']) assert.match(mobile, new RegExp(value));
+  for (const value of ['aria-label', 'aria-expanded', 'aria-controls', 'aria-hidden']) assert.match(mobile, new RegExp(value));
+  assert.match(links, /aria-current/);
   assert.match(mobile, /aria-modal/);
   assert.match(mobile, /event\.key === 'Escape'/);
   assert.match(mobile, /event\.key !== 'Tab'/);
@@ -154,11 +156,11 @@ test('mobile foundation covers forms, residents, gallery and focus visibility', 
 test('all public navigation pages use consistent cache versions', async () => {
   for (const name of publicPages) {
     const html = await readFile(new URL(name, root), 'utf8');
-    assert.match(html, /site-navigation\.js\?v=site-navigation-8/);
-    assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-7]/);
-    assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-7/);
+    assert.match(html, /site-navigation\.js\?v=site-navigation-9/);
+    assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-8]/);
+    assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-8/);
     assert.match(html, /mobile-foundation\.css\?v=mobile-foundation-4/);
     assert.doesNotMatch(html, /mobile-foundation\.css\?v=mobile-foundation-[1-3]/);
   }
-  assert.match(owner, /mobile-navigation\.js\?v=mobile-navigation-5/);
+  assert.match(owner, /mobile-navigation\.js\?v=mobile-navigation-6/);
 });

@@ -178,8 +178,8 @@ test('deep output uses the existing shell owners and no Resident entity JSON-LD'
   const html = renderResidentHtml(fixture());
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
   assert.match(html, /<body data-site-page="residents">/);
-  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-8/);
-  assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-7/);
+  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-9/);
+  assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-8/);
   assert.match(html, /back to residents/);
   assert.doesNotMatch(html, /application\/ld\+json/);
 });

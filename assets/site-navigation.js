@@ -1,5 +1,7 @@
 import { normalizeSiteNavigation } from '../public/site/js/site-navigation-model.js';
-import { initialiseMobileNavigation } from '../public/site/js/mobile-navigation.js?v=mobile-navigation-5';
+import { initialisePageControls } from '../public/site/js/page-controls.js?v=page-controls-1';
+import { initialiseMobileNavigation } from '../public/site/js/mobile-navigation.js?v=mobile-navigation-6';
+import { renderNavigationLinks } from '../public/site/js/navigation-links.js?v=navigation-links-1';
 
 const CONFIG_URL = 'public/site/data/site-navigation.json';
 const CURRENT_PAGE_IDS = { 'index.html': 'dates', 'news.html': 'news', 'residents.html': 'residents', 'resident-releases.html': 'residents', 'about.html': 'about', 'contact.html': 'contact', 'history.html': 'history', 'feedback.html': 'feedback', 'feedback-thanks.html': 'feedback', 'event.html': 'dates', 'gallery.html': 'gallery' };
@@ -11,16 +13,7 @@ function currentPageId() {
 }
 
 function renderNavigation(nav, config) {
-  const activeId = currentPageId();
-  const fragment = document.createDocumentFragment();
-  config.pages.filter(page => page.enabled).forEach(page => {
-    const link = document.createElement('a');
-    link.href = page.href;
-    link.textContent = page.label;
-    if (page.id === activeId) link.classList.add('active');
-    fragment.append(link);
-  });
-  nav.replaceChildren(fragment);
+  renderNavigationLinks(nav, config, currentPageId());
 }
 
 function redirectHome(config) {
@@ -45,4 +38,6 @@ async function initialise() {
   }
 }
 
+// Logo and scroll controls stay usable when the navigation config is unavailable.
+initialisePageControls();
 initialise();

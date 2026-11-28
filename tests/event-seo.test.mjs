@@ -183,8 +183,8 @@ test('deep paths use a root base and the existing site owners', () => {
   const html = renderEventHtml(fixture());
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
   assert.match(html, /<body data-site-page="dates">/);
-  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-8/);
-  assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-7/);
+  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-9/);
+  assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-8/);
 });
 
 test('JSON-LD contains only the supported minimal event contract', () => {

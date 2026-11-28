@@ -1,3 +1,5 @@
+import { renderNavigationLinks } from './navigation-links.js?v=navigation-links-1';
+
 const ROOT_READY_CLASS = 'mobile-navigation-ready';
 const BODY_OPEN_CLASS = 'site-mobile-navigation-open';
 const MOBILE_QUERY = '(max-width: 820px)';
@@ -16,28 +18,10 @@ export function enabledMobilePages(config) {
   return config.pages.filter(page => page.enabled);
 }
 
-export function initialiseMobileNavigation(config, activePageId, nav) {
-  if (!nav) return false;
-  const pages = enabledMobilePages(config);
-  if (!pages.length) return false;
-
-  let root = document.querySelector('[data-site-mobile-navigation]');
-  if (root) {
-    root.mobileNavigationDestroy?.();
-    root.remove();
-  }
-
-  root = document.createElement('div');
+function createMobileShell() {
+  const root = document.createElement('div');
   root.className = 'site-mobile-navigation';
   root.dataset.siteMobileNavigation = '';
-
-  const logo = document.querySelector('header.logo');
-  if (!logo) return false;
-  const logoAnchor = document.createElement('span');
-  logoAnchor.className = 'site-mobile-logo-anchor';
-  logoAnchor.setAttribute('aria-hidden', 'true');
-  logo.before(logoAnchor);
-
   const header = document.createElement('div');
   header.className = 'site-mobile-header';
 
@@ -72,17 +56,33 @@ export function initialiseMobileNavigation(config, activePageId, nav) {
   const links = document.createElement('nav');
   links.className = 'site-mobile-links';
   links.setAttribute('aria-label', 'Mobile Hauptnavigation');
-  pages.forEach(page => {
-    const link = document.createElement('a');
-    link.href = page.href;
-    link.textContent = page.label;
-    if (page.id === activePageId) {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
-    }
-    links.append(link);
-  });
+  drawer.append(close, links);
+  header.append(toggle);
+  root.append(header, overlay, drawer);
+  return { root, header, toggle, overlay, drawer, close, links };
+}
 
+function trapDrawerFocus(event, drawer) {
+  if (event.key !== 'Tab') return;
+  const focusable = [...drawer.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(element => !element.closest('[hidden]'));
+  const first = focusable[0];
+  const last = focusable.at(-1);
+  if (!first) {
+    event.preventDefault();
+    return;
+  }
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function bindDrawer(shell, linkControls, listenerOptions) {
+  const { root, toggle, overlay, drawer, close } = shell;
   let previousArtState = null;
   const setOpen = (open, returnFocus = false) => {
     const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -96,40 +96,28 @@ export function initialiseMobileNavigation(config, activePageId, nav) {
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     drawer.setAttribute('aria-hidden', String(!open));
     drawer.setAttribute('aria-modal', String(open));
+    if (!open) linkControls.closeAll();
     if (open) close.focus();
     else if (returnFocus) toggle.focus();
   };
 
-  const focusableElements = () => [...drawer.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
-
-  const controller = new AbortController();
-  const listenerOptions = { signal: controller.signal };
-  const scrollListenerOptions = { passive: true, signal: controller.signal };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true', true), listenerOptions);
   close.addEventListener('click', () => setOpen(false, true), listenerOptions);
   overlay.addEventListener('click', () => setOpen(false, true), listenerOptions);
   document.addEventListener('keydown', event => {
-    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (event.defaultPrevented || toggle.getAttribute('aria-expanded') !== 'true') return;
     if (event.key === 'Escape') {
       setOpen(false, true);
       return;
     }
-    if (event.key !== 'Tab') return;
-    const focusable = focusableElements();
-    const first = focusable[0];
-    const last = focusable.at(-1);
-    if (!first) {
-      event.preventDefault();
-      return;
-    }
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    trapDrawerFocus(event, drawer);
   }, listenerOptions);
+  return setOpen;
+}
+
+function bindResponsiveLogo(header, logo, logoAnchor, setOpen, controller, nav) {
+  const listenerOptions = { signal: controller.signal };
+  const scrollListenerOptions = { passive: true, signal: controller.signal };
   const media = matchMedia(MOBILE_QUERY);
   const mountLogo = () => {
     if (logo.parentElement !== header) header.prepend(logo);
@@ -145,9 +133,14 @@ export function initialiseMobileNavigation(config, activePageId, nav) {
       mountLogo();
       updateScrollState();
     } else {
+      const restoreMenuFocus = document.activeElement?.closest('.site-mobile-drawer, .site-mobile-toggle');
       setOpen(false);
       restoreLogo();
       header.classList.remove('site-mobile-header-scrolled');
+      if (restoreMenuFocus) {
+        const target = nav.querySelector('.site-nav-toggle.active, a.active') || nav.querySelector('a, button');
+        target?.focus();
+      }
     }
   };
   media.addEventListener('change', event => {
@@ -155,12 +148,33 @@ export function initialiseMobileNavigation(config, activePageId, nav) {
   }, listenerOptions);
   window.addEventListener('scroll', updateScrollState, scrollListenerOptions);
   window.addEventListener('pageshow', updateScrollState, listenerOptions);
+  return { restoreLogo, updateMobileState, media };
+}
 
-  drawer.append(close, links);
-  header.append(toggle);
-  root.append(header, overlay, drawer);
+export function initialiseMobileNavigation(config, activePageId, nav) {
+  if (!nav) return false;
+  const pages = enabledMobilePages(config);
+  if (!pages.length) return false;
+  let root = document.querySelector('[data-site-mobile-navigation]');
+  if (root) {
+    root.mobileNavigationDestroy?.();
+    root.remove();
+  }
+  const logo = document.querySelector('header.logo');
+  if (!logo) return false;
+  const logoAnchor = document.createElement('span');
+  logoAnchor.className = 'site-mobile-logo-anchor';
+  logoAnchor.setAttribute('aria-hidden', 'true');
+  logo.before(logoAnchor);
+  const shell = createMobileShell();
+  root = shell.root;
+  const controller = new AbortController();
+  const linkControls = renderNavigationLinks(shell.links, config, activePageId);
+  const setOpen = bindDrawer(shell, linkControls, { signal: controller.signal });
+  const { restoreLogo, updateMobileState, media } = bindResponsiveLogo(shell.header, logo, logoAnchor, setOpen, controller, nav);
   root.mobileNavigationDestroy = () => {
     setOpen(false);
+    linkControls.destroy();
     controller.abort();
     restoreLogo();
     logoAnchor.remove();
