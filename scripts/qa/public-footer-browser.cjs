@@ -123,6 +123,10 @@ async function runWidth(browser, width) {
   page.on('pageerror',error => issues.push({width,type:'pageerror',message:error.message,url:page.url()}));
   page.on('console',message => {if(message.type()==='error') issues.push({width,type:'console',message:message.text(),url:page.url()});});
   page.on('response',response => {if(response.status()>=400) issues.push({width,type:'http',status:response.status(),url:response.url()});});
+  page.on('requestfailed',request => {
+    const error=request.failure()?.errorText;
+    if(error!=='net::ERR_ABORTED') issues.push({width,type:'requestfailed',url:request.url(),error});
+  });
   for (const route of routes) await check(width,'footer '+route,()=>footerLayout(page,route,width));
   if(mode==='candidate') await check(width,'contact map, deliberate link activation and keyboard focus',()=>contactChecks(page,width,intent));
   await check(width,'feedback values, dropdown and back-to-top',()=>feedbackChecks(page,width));
