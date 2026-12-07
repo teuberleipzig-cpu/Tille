@@ -46,10 +46,25 @@ test('push diff handles multi-commit range and merge commit, not only HEAD paren
   assert.equal(assertNoLegacyContentWrite({ repoRoot: root, beforeSha: base.commit, codeSha: side.commit }).valid, true);
 });
 
+for (const name of ['contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
+  'impressum.html', '404.html', 'resident-releases.html']) {
+  test(`explicit static page additions/modifications/deletions allowed on main: ${name}`, async t => {
+    const { root, entry } = await repo(t);
+    const base = fixtureCommit(root, [entry('index.html')]);
+    const added = fixtureCommit(root, [entry('index.html'), entry(name)], base.commit);
+    const modified = fixtureCommit(root, [entry('index.html'), entry(name, 'changed shell')], added.commit);
+    const deleted = fixtureCommit(root, [entry('index.html')], modified.commit);
+    for (const [beforeSha, codeSha] of [[base.commit, added.commit], [added.commit, modified.commit], [modified.commit, deleted.commit]]) {
+      assert.deepEqual(assertNoLegacyContentWrite({ repoRoot: root, beforeSha, codeSha }), { changedFiles: 1, valid: true });
+    }
+  });
+}
+
 for (const name of ['public/events/data/months/2026-09.json', 'events/event/index.html', 'public/events/media/shared/x.jpg',
   'public/residents/data/residents.json', 'public/residents/media/x/photos/x.jpg', 'public/gallery/data/gallery.json',
   'public/site/data/site-navigation.json', 'news/item/index.html', 'sitemap.xml', 'public/residents/data/recovery.txt',
-  'residents/fixture/index.html', 'news.html', 'news/index.html', 'public/gallery/media/fixture/image.jpg', 'unknown.json']) {
+  'residents/fixture/index.html', 'news.html', 'news/index.html', 'public/gallery/media/fixture/image.jpg', 'unknown.json',
+  'unknown.html', 'contact.html.bak', 'contact/index.html', 'feedback-preview.html']) {
   test(`legacy content additions/modifications/deletions blocked: ${name}`, async t => {
     const { root, entry } = await repo(t);
     const base = fixtureCommit(root, [entry('index.html')]);
