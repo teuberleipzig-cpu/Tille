@@ -48,6 +48,23 @@ test('composition replaces full content namespaces, preserves code, and reproduc
   assert.deepEqual(await diskInventory(second), files);
 });
 
+test('static public shells survive composition; content cannot supply any of them', async t => {
+  const f = await fixture(t);
+  const names = ['contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
+    'impressum.html', '404.html', 'resident-releases.html'];
+  const bytes = Buffer.from('<!doctype html>\r\n<!-- unchanged code shell -->\r\n');
+  const code = fixtureCommit(f.root, names.map(name => f.entry(name, bytes)));
+  const options = { ...f.options, codeSha: code.commit };
+  const report = composeSite(options);
+  assert.equal(report.retainedCodeFiles, names.length);
+  for (const name of names) {
+    assert.equal(replacementScope()(name), false);
+    assert.deepEqual(readFileSync(path.join(f.output, name)), bytes);
+    const invalid = fixtureCommit(f.root, [f.entry(name, 'content must not overwrite code')]);
+    assert.throws(() => composeSite({ ...options, contentSha: invalid.commit }), /unerlaubte Pfade/);
+  }
+});
+
 test('empty output allowed; nonempty target and repository output rejected without overwrite', async t => {
   const f = await fixture(t);
   mkdirSync(f.output);

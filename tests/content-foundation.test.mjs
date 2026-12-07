@@ -75,7 +75,22 @@ for (const path of ['index.html', 'event.html', 'assets/tracking.js', '.github/w
     assert.equal(validate([path]).valid, false);
   });
 }
+for (const path of ['contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
+  'impressum.html', '404.html', 'resident-releases.html']) {
+  test(`static public page belongs only to code: ${path}`, () => {
+    const rule = classifyContentPath(path);
+    assert.equal(rule?.classification, 'CODE');
+    assert.equal(rule.exact, path);
+    assert.equal(rule.codeFallback, undefined);
+    for (const environment of ['staging', 'live']) {
+      const result = validateContentChanges({ environment, contentRef: `content/${environment}`, paths: [path] });
+      assert.equal(result.valid, false);
+      assert.equal(result.rejected[0].reason, 'Code ist auf Content-Refs verboten.');
+    }
+  });
+}
 for (const path of [
+  'contact.html.bak', 'contact/index.html', 'feedback-preview.html', 'unknown.html',
   'public/events/data/months/2026-13.json', 'public/events/data/events.json',
   'public/events/data/manifest.json.bak', 'public/events/data-evil/meta.json',
   'public/residents/data/residents-backup-before-restore.json', 'public/residents/data/recovery-note.txt',
