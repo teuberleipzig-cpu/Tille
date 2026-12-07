@@ -3,6 +3,7 @@ import { normalizeGallery, playlistCover } from './gallery-model.js';
 const root = document.getElementById('gallery-content');
 let lightboxImages = [];
 let lightboxIndex = 0;
+let lightboxOpener = null;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const imageAlt = (playlist, image, index) => image.alt || `${playlist.title || 'Distillery Gallery'} – Bild ${index + 1}`;
 
@@ -10,6 +11,7 @@ function showLightbox(index) {
   lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
   const item = lightboxImages[lightboxIndex];
   const box = document.getElementById('gallery-lightbox');
+  if (box.hidden) lightboxOpener = document.activeElement;
   box.querySelector('img').src = item.url;
   box.querySelector('img').alt = item.alt;
   box.querySelector('[data-lightbox-caption]').textContent = item.caption;
@@ -17,7 +19,10 @@ function showLightbox(index) {
   box.querySelector('[data-lightbox-close]').focus();
 }
 
-function closeLightbox() { document.getElementById('gallery-lightbox').hidden = true; }
+function closeLightbox() {
+  document.getElementById('gallery-lightbox').hidden = true;
+  lightboxOpener?.focus({ preventScroll: true });
+}
 
 function bindLightbox() {
   document.querySelectorAll('[data-gallery-image]').forEach(button => button.addEventListener('click', () => showLightbox(Number(button.dataset.galleryImage))));
@@ -51,5 +56,16 @@ async function initialise() {
 document.querySelector('[data-lightbox-close]').addEventListener('click', closeLightbox);
 document.querySelector('[data-lightbox-prev]').addEventListener('click', () => showLightbox(lightboxIndex - 1));
 document.querySelector('[data-lightbox-next]').addEventListener('click', () => showLightbox(lightboxIndex + 1));
-document.addEventListener('keydown', event => { if (document.getElementById('gallery-lightbox').hidden) return; if (event.key === 'Escape') closeLightbox(); if (event.key === 'ArrowLeft') showLightbox(lightboxIndex - 1); if (event.key === 'ArrowRight') showLightbox(lightboxIndex + 1); });
+document.addEventListener('keydown', event => {
+  const box = document.getElementById('gallery-lightbox');
+  if (box.hidden) return;
+  if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
+  if (event.key === 'ArrowLeft') { event.preventDefault(); showLightbox(lightboxIndex - 1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); showLightbox(lightboxIndex + 1); }
+  if (event.key !== 'Tab') return;
+  const buttons = [...box.querySelectorAll('button')];
+  const first = buttons[0], last = buttons.at(-1);
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 initialise();

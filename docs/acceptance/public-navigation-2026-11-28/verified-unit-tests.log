@@ -1,0 +1,2104 @@
+TAP version 13
+# Subtest: safe ID accepted
+ok 1 - safe ID accepted
+  ---
+  duration_ms: 3.2811
+  type: 'test'
+  ...
+# Subtest: stable URL uses only the effective event ID
+ok 2 - stable URL uses only the effective event ID
+  ---
+  duration_ms: 0.5795
+  type: 'test'
+  ...
+# Subtest: stable output path uses the same ID
+ok 3 - stable output path uses the same ID
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: ""
+ok 4 - unsafe ID rejected: ""
+  ---
+  duration_ms: 1.3743
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "."
+ok 5 - unsafe ID rejected: "."
+  ---
+  duration_ms: 0.591
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: ".."
+ok 6 - unsafe ID rejected: ".."
+  ---
+  duration_ms: 0.1961
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "../x"
+ok 7 - unsafe ID rejected: "../x"
+  ---
+  duration_ms: 0.2843
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "x/y"
+ok 8 - unsafe ID rejected: "x/y"
+  ---
+  duration_ms: 0.1613
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "x\\\\y"
+ok 9 - unsafe ID rejected: "x\\\\y"
+  ---
+  duration_ms: 0.6765
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "a b"
+ok 10 - unsafe ID rejected: "a b"
+  ---
+  duration_ms: 0.9549
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "%2e%2e"
+ok 11 - unsafe ID rejected: "%2e%2e"
+  ---
+  duration_ms: 0.3968
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "%2f"
+ok 12 - unsafe ID rejected: "%2f"
+  ---
+  duration_ms: 0.1979
+  type: 'test'
+  ...
+# Subtest: unsafe ID rejected: "x\\u0000y"
+ok 13 - unsafe ID rejected: "x\\u0000y"
+  ---
+  duration_ms: 0.1334
+  type: 'test'
+  ...
+# Subtest: effective ID collision is rejected
+ok 14 - effective ID collision is rejected
+  ---
+  duration_ms: 0.6152
+  type: 'test'
+  ...
+# Subtest: case-folded output collision is rejected
+ok 15 - case-folded output collision is rejected
+  ---
+  duration_ms: 0.6216
+  type: 'test'
+  ...
+# Subtest: HTML output is deterministic
+ok 16 - HTML output is deterministic
+  ---
+  duration_ms: 3.6771
+  type: 'test'
+  ...
+# Subtest: artifact map is deterministic
+ok 17 - artifact map is deterministic
+  ---
+  duration_ms: 2.9704
+  type: 'test'
+  ...
+# Subtest: title and visible content are HTML escaped
+ok 18 - title and visible content are HTML escaped
+  ---
+  duration_ms: 1.0994
+  type: 'test'
+  ...
+# Subtest: attribute values and external artist links are escaped and hardened
+ok 19 - attribute values and external artist links are escaped and hardened
+  ---
+  duration_ms: 0.4564
+  type: 'test'
+  ...
+# Subtest: unsafe artist links are rendered as text
+ok 20 - unsafe artist links are rendered as text
+  ---
+  duration_ms: 0.4228
+  type: 'test'
+  ...
+# Subtest: JSON-LD serializer blocks script termination and remains parseable
+ok 21 - JSON-LD serializer blocks script termination and remains parseable
+  ---
+  duration_ms: 0.4515
+  type: 'test'
+  ...
+# Subtest: individual title, canonical, OG and Twitter metadata are static
+ok 22 - individual title, canonical, OG and Twitter metadata are static
+  ---
+  duration_ms: 0.5422
+  type: 'test'
+  ...
+# Subtest: real description is whitespace-normalized and bounded
+ok 23 - real description is whitespace-normalized and bounded
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: description fallback uses title date venue and lineup
+ok 24 - description fallback uses title date venue and lineup
+  ---
+  duration_ms: 0.1794
+  type: 'test'
+  ...
+# Subtest: description fallback without lineup ends after venue
+ok 25 - description fallback without lineup ends after venue
+  ---
+  duration_ms: 0.1933
+  type: 'test'
+  ...
+# Subtest: local image resolves to absolute production URL
+ok 26 - local image resolves to absolute production URL
+  ---
+  duration_ms: 0.9218
+  type: 'test'
+  ...
+# Subtest: empty and unsafe images use social preview fallback
+ok 27 - empty and unsafe images use social preview fallback
+  ---
+  duration_ms: 0.4663
+  type: 'test'
+  ...
+# Subtest: primary event content is static without an event fetch
+ok 28 - primary event content is static without an event fetch
+  ---
+  duration_ms: 0.4664
+  type: 'test'
+  ...
+# Subtest: deep paths use a root base and the existing site owners
+ok 29 - deep paths use a root base and the existing site owners
+  ---
+  duration_ms: 0.4286
+  type: 'test'
+  ...
+# Subtest: JSON-LD contains only the supported minimal event contract
+ok 30 - JSON-LD contains only the supported minimal event contract
+  ---
+  duration_ms: 0.7155
+  type: 'test'
+  ...
+# Subtest: archived event generates neither page nor sitemap URL
+ok 31 - archived event generates neither page nor sitemap URL
+  ---
+  duration_ms: 0.3257
+  type: 'test'
+  ...
+# Subtest: event sitemap update preserves non-event blocks and News URLs
+ok 32 - event sitemap update preserves non-event blocks and News URLs
+  ---
+  duration_ms: 0.5524
+  type: 'test'
+  ...
+# Subtest: event sitemap URLs are sorted, unique, deterministic and have no lastmod
+ok 33 - event sitemap URLs are sorted, unique, deterministic and have no lastmod
+  ---
+  duration_ms: 0.615
+  type: 'test'
+  ...
+# Subtest: WordPress News sitemap update preserves Event URLs
+ok 34 - WordPress News sitemap update preserves Event URLs
+  ---
+  duration_ms: 0.9209
+  type: 'test'
+  ...
+# Subtest: public index emits static Event URLs while retaining the legacy query loader
+ok 35 - public index emits static Event URLs while retaining the legacy query loader
+  ---
+  duration_ms: 0.3901
+  type: 'test'
+  ...
+# Subtest: legacy event.html remains functional but is noindex follow
+ok 36 - legacy event.html remains functional but is noindex follow
+  ---
+  duration_ms: 0.2468
+  type: 'test'
+  ...
+# Subtest: stale owned output is removed and second run is a no-change
+ok 37 - stale owned output is removed and second run is a no-change
+  ---
+  duration_ms: 156.4581
+  type: 'test'
+  ...
+# Subtest: check mode ignores Windows CRLF-only Event page and sitemap differences
+ok 38 - check mode ignores Windows CRLF-only Event page and sitemap differences
+  ---
+  duration_ms: 51.5092
+  type: 'test'
+  ...
+# Subtest: unexpected foreign output fails closed without deletion
+ok 39 - unexpected foreign output fails closed without deletion
+  ---
+  duration_ms: 4.7992
+  type: 'test'
+  ...
+# Subtest: expected public count mismatch fails before output is written
+ok 40 - expected public count mismatch fails before output is written
+  ---
+  duration_ms: 33.8499
+  type: 'test'
+  ...
+# Subtest: feedback uses the confirmed recipient and no legacy redirect or stale copy
+ok 41 - feedback uses the confirmed recipient and no legacy redirect or stale copy
+  ---
+  duration_ms: 4.7409
+  type: 'test'
+  ...
+# Subtest: submit derives redirect solely from https://www-test.distillery.de, preserves timestamp/subject
+ok 42 - submit derives redirect solely from https://www-test.distillery.de, preserves timestamp/subject
+  ---
+  duration_ms: 3.0363
+  type: 'test'
+  ...
+# Subtest: submit derives redirect solely from https://www.distillery.de, preserves timestamp/subject
+ok 43 - submit derives redirect solely from https://www.distillery.de, preserves timestamp/subject
+  ---
+  duration_ms: 1.0625
+  type: 'test'
+  ...
+# Subtest: submit derives redirect solely from http://localhost:4321, preserves timestamp/subject
+ok 44 - submit derives redirect solely from http://localhost:4321, preserves timestamp/subject
+  ---
+  duration_ms: 1.5344
+  type: 'test'
+  ...
+# Subtest: disabled tracking performs neither beacon nor fetch nor listener registration
+ok 45 - disabled tracking performs neither beacon nor fetch nor listener registration
+  ---
+  duration_ms: 1.9011
+  type: 'test'
+  ...
+# Subtest: privacy remains a draft with factual pipeline and disabled tracking
+ok 46 - privacy remains a draft with factual pipeline and disabled tracking
+  ---
+  duration_ms: 0.8196
+  type: 'test'
+  ...
+# Subtest: tracked active website/config files contain no old feedback address
+ok 47 - tracked active website/config files contain no old feedback address
+  ---
+  duration_ms: 452.2334
+  type: 'test'
+  ...
+# Subtest: empty gallery is valid
+ok 48 - empty gallery is valid
+  ---
+  duration_ms: 3.7668
+  type: 'test'
+  ...
+# Subtest: playlist ids must be unique
+ok 49 - playlist ids must be unique
+  ---
+  duration_ms: 0.8653
+  type: 'test'
+  ...
+# Subtest: playlist and image order normalize deterministically
+ok 50 - playlist and image order normalize deterministically
+  ---
+  duration_ms: 1.3269
+  type: 'test'
+  ...
+# Subtest: enabled is normalized as strict boolean
+ok 51 - enabled is normalized as strict boolean
+  ---
+  duration_ms: 0.3355
+  type: 'test'
+  ...
+# Subtest: data and blob URLs are rejected
+ok 52 - data and blob URLs are rejected
+  ---
+  duration_ms: 0.5656
+  type: 'test'
+  ...
+# Subtest: invalid local media path is rejected
+ok 53 - invalid local media path is rejected
+  ---
+  duration_ms: 0.3059
+  type: 'test'
+  ...
+# Subtest: unknown fields survive normalization
+ok 54 - unknown fields survive normalization
+  ---
+  duration_ms: 0.4216
+  type: 'test'
+  ...
+# Subtest: cover must reference a playlist image and falls back to first image
+ok 55 - cover must reference a playlist image and falls back to first image
+  ---
+  duration_ms: 0.4588
+  type: 'test'
+  ...
+# Subtest: removing cover selects first remaining image
+ok 56 - removing cover selects first remaining image
+  ---
+  duration_ms: 0.6993
+  type: 'test'
+  ...
+# Subtest: moving gallery items preserves normalized order
+ok 57 - moving gallery items preserves normalized order
+  ---
+  duration_ms: 0.7341
+  type: 'test'
+  ...
+# Subtest: public and admin Gallery shells expose required controls
+ok 58 - public and admin Gallery shells expose required controls
+  ---
+  duration_ms: 26.8346
+  type: 'test'
+  ...
+# Subtest: image delete is staged locally without physical delete
+ok 59 - image delete is staged locally without physical delete
+  ---
+  duration_ms: 0.7166
+  type: 'test'
+  ...
+# Subtest: SHA conflict prevents JSON write and media cleanup
+ok 60 - SHA conflict prevents JSON write and media cleanup
+  ---
+  duration_ms: 0.7047
+  type: 'test'
+  ...
+# Subtest: successful JSON write happens before media cleanup
+ok 61 - successful JSON write happens before media cleanup
+  ---
+  duration_ms: 0.8379
+  type: 'test'
+  ...
+# Subtest: cleanup failure leaves orphan queued after successful JSON write
+ok 62 - cleanup failure leaves orphan queued after successful JSON write
+  ---
+  duration_ms: 1.2057
+  type: 'test'
+  ...
+# Subtest: 404 cleanup is treated as already removed
+ok 63 - 404 cleanup is treated as already removed
+  ---
+  duration_ms: 0.6
+  type: 'test'
+  ...
+# Subtest: delete staging rejects paths outside Gallery media
+ok 64 - delete staging rejects paths outside Gallery media
+  ---
+  duration_ms: 0.3052
+  type: 'test'
+  ...
+# Subtest: fresh Gallery load clears stale pending deletes
+ok 65 - fresh Gallery load clears stale pending deletes
+  ---
+  duration_ms: 7.2459
+  type: 'test'
+  ...
+# Subtest: cache-busting references are current
+ok 66 - cache-busting references are current
+  ---
+  duration_ms: 15.2554
+  type: 'test'
+  ...
+# Subtest: publish post accepted
+ok 67 - publish post accepted
+  ---
+  duration_ms: 33.7728
+  type: 'test'
+  ...
+# Subtest: draft excluded
+ok 68 - draft excluded
+  ---
+  duration_ms: 1.9843
+  type: 'test'
+  ...
+# Subtest: private excluded
+ok 69 - private excluded
+  ---
+  duration_ms: 1.0383
+  type: 'test'
+  ...
+# Subtest: slug preserved
+ok 70 - slug preserved
+  ---
+  duration_ms: 0.6416
+  type: 'test'
+  ...
+# Subtest: unsafe parent slug rejected
+ok 71 - unsafe parent slug rejected
+  ---
+  duration_ms: 2.3373
+  type: 'test'
+  ...
+# Subtest: unsafe slash slug rejected
+ok 72 - unsafe slash slug rejected
+  ---
+  duration_ms: 0.6267
+  type: 'test'
+  ...
+# Subtest: unsafe query slug rejected
+ok 73 - unsafe query slug rejected
+  ---
+  duration_ms: 0.3574
+  type: 'test'
+  ...
+# Subtest: duplicate slug rejected
+ok 74 - duplicate slug rejected
+  ---
+  duration_ms: 0.6805
+  type: 'test'
+  ...
+# Subtest: duplicate ID rejected
+ok 75 - duplicate ID rejected
+  ---
+  duration_ms: 0.9549
+  type: 'test'
+  ...
+# Subtest: title normalized
+ok 76 - title normalized
+  ---
+  duration_ms: 1.9086
+  type: 'test'
+  ...
+# Subtest: excerpt normalized
+ok 77 - excerpt normalized
+  ---
+  duration_ms: 0.6569
+  type: 'test'
+  ...
+# Subtest: excerpt fallback uses content plaintext
+ok 78 - excerpt fallback uses content plaintext
+  ---
+  duration_ms: 0.7299
+  type: 'test'
+  ...
+# Subtest: excerpt fallback is bounded
+ok 79 - excerpt fallback is bounded
+  ---
+  duration_ms: 0.4432
+  type: 'test'
+  ...
+# Subtest: published date parsed
+ok 80 - published date parsed
+  ---
+  duration_ms: 0.5829
+  type: 'test'
+  ...
+# Subtest: modified date parsed
+ok 81 - modified date parsed
+  ---
+  duration_ms: 0.3976
+  type: 'test'
+  ...
+# Subtest: invalid date rejected
+ok 82 - invalid date rejected
+  ---
+  duration_ms: 0.3649
+  type: 'test'
+  ...
+# Subtest: featured image mapped
+ok 83 - featured image mapped
+  ---
+  duration_ms: 0.2644
+  type: 'test'
+  ...
+# Subtest: featured image alt mapped
+ok 84 - featured image alt mapped
+  ---
+  duration_ms: 0.3056
+  type: 'test'
+  ...
+# Subtest: missing featured image handled
+ok 85 - missing featured image handled
+  ---
+  duration_ms: 2.5592
+  type: 'test'
+  ...
+# Subtest: broken featured image scheme handled
+ok 86 - broken featured image scheme handled
+  ---
+  duration_ms: 0.5151
+  type: 'test'
+  ...
+# Subtest: categories deterministic
+ok 87 - categories deterministic
+  ---
+  duration_ms: 1.5008
+  type: 'test'
+  ...
+# Subtest: tags deterministic
+ok 88 - tags deterministic
+  ---
+  duration_ms: 0.3877
+  type: 'test'
+  ...
+# Subtest: plain title escaped by renderer
+ok 89 - plain title escaped by renderer
+  ---
+  duration_ms: 1.5916
+  type: 'test'
+  ...
+# Subtest: ampersand decoded once
+ok 90 - ampersand decoded once
+  ---
+  duration_ms: 0.1931
+  type: 'test'
+  ...
+# Subtest: numeric entity decoded
+ok 91 - numeric entity decoded
+  ---
+  duration_ms: 0.1772
+  type: 'test'
+  ...
+# Subtest: umlauts remain intact
+ok 92 - umlauts remain intact
+  ---
+  duration_ms: 0.19
+  type: 'test'
+  ...
+# Subtest: script removed
+ok 93 - script removed
+  ---
+  duration_ms: 0.2953
+  type: 'test'
+  ...
+# Subtest: onclick removed
+ok 94 - onclick removed
+  ---
+  duration_ms: 0.1653
+  type: 'test'
+  ...
+# Subtest: javascript link target removed
+ok 95 - javascript link target removed
+  ---
+  duration_ms: 0.2049
+  type: 'test'
+  ...
+# Subtest: data link target removed
+ok 96 - data link target removed
+  ---
+  duration_ms: 0.2105
+  type: 'test'
+  ...
+# Subtest: normal https link retained
+ok 97 - normal https link retained
+  ---
+  duration_ms: 1.0211
+  type: 'test'
+  ...
+# Subtest: external target gets safe rel
+ok 98 - external target gets safe rel
+  ---
+  duration_ms: 0.3089
+  type: 'test'
+  ...
+# Subtest: iframe removed by default
+ok 99 - iframe removed by default
+  ---
+  duration_ms: 0.1887
+  type: 'test'
+  ...
+# Subtest: http image allowed
+ok 100 - http image allowed
+  ---
+  duration_ms: 0.392
+  type: 'test'
+  ...
+# Subtest: https image allowed
+ok 101 - https image allowed
+  ---
+  duration_ms: 0.3604
+  type: 'test'
+  ...
+# Subtest: data image rejected
+ok 102 - data image rejected
+  ---
+  duration_ms: 0.2661
+  type: 'test'
+  ...
+# Subtest: malicious image attribute not emitted
+ok 103 - malicious image attribute not emitted
+  ---
+  duration_ms: 0.2137
+  type: 'test'
+  ...
+# Subtest: WordPress admin link rejected
+ok 104 - WordPress admin link rejected
+  ---
+  duration_ms: 0.1544
+  type: 'test'
+  ...
+# Subtest: WordPress REST link rejected
+ok 105 - WordPress REST link rejected
+  ---
+  duration_ms: 0.1782
+  type: 'test'
+  ...
+# Subtest: CMS source-origin anchor href is removed
+ok 106 - CMS source-origin anchor href is removed
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: external https anchor remains allowed with source context
+ok 107 - external https anchor remains allowed with source context
+  ---
+  duration_ms: 0.3946
+  type: 'test'
+  ...
+# Subtest: WordPress admin link remains rejected with source context
+ok 108 - WordPress admin link remains rejected with source context
+  ---
+  duration_ms: 0.2148
+  type: 'test'
+  ...
+# Subtest: WordPress REST link remains rejected with source context
+ok 109 - WordPress REST link remains rejected with source context
+  ---
+  duration_ms: 0.1902
+  type: 'test'
+  ...
+# Subtest: WordPress media image on same CMS origin remains allowed
+ok 110 - WordPress media image on same CMS origin remains allowed
+  ---
+  duration_ms: 0.3635
+  type: 'test'
+  ...
+# Subtest: featured image on CMS origin remains allowed
+ok 111 - featured image on CMS origin remains allowed
+  ---
+  duration_ms: 0.5157
+  type: 'test'
+  ...
+# Subtest: overview generated
+ok 112 - overview generated
+  ---
+  duration_ms: 0.8857
+  type: 'test'
+  ...
+# Subtest: article generated
+ok 113 - article generated
+  ---
+  duration_ms: 0.547
+  type: 'test'
+  ...
+# Subtest: correct article href
+ok 114 - correct article href
+  ---
+  duration_ms: 3.0903
+  type: 'test'
+  ...
+# Subtest: correct canonical
+ok 115 - correct canonical
+  ---
+  duration_ms: 1.0484
+  type: 'test'
+  ...
+# Subtest: correct article title
+ok 116 - correct article title
+  ---
+  duration_ms: 1.2559
+  type: 'test'
+  ...
+# Subtest: correct meta description
+ok 117 - correct meta description
+  ---
+  duration_ms: 0.7979
+  type: 'test'
+  ...
+# Subtest: OG URL correct
+ok 118 - OG URL correct
+  ---
+  duration_ms: 0.6126
+  type: 'test'
+  ...
+# Subtest: OG image uses featured image
+ok 119 - OG image uses featured image
+  ---
+  duration_ms: 0.6643
+  type: 'test'
+  ...
+# Subtest: OG image fallback works
+ok 120 - OG image fallback works
+  ---
+  duration_ms: 0.6579
+  type: 'test'
+  ...
+# Subtest: posts sorted descending
+ok 121 - posts sorted descending
+  ---
+  duration_ms: 0.4085
+  type: 'test'
+  ...
+# Subtest: tie sort deterministic
+ok 122 - tie sort deterministic
+  ---
+  duration_ms: 0.4634
+  type: 'test'
+  ...
+# Subtest: empty state
+ok 123 - empty state
+  ---
+  duration_ms: 0.2071
+  type: 'test'
+  ...
+# Subtest: deterministic renderer output
+ok 124 - deterministic renderer output
+  ---
+  duration_ms: 0.7399
+  type: 'test'
+  ...
+# Subtest: no WordPress admin URL leakage
+ok 125 - no WordPress admin URL leakage
+  ---
+  duration_ms: 0.7662
+  type: 'test'
+  ...
+# Subtest: generated overview and article use the current public shell
+ok 126 - generated overview and article use the current public shell
+  ---
+  duration_ms: 0.9661
+  type: 'test'
+  ...
+# Subtest: REST single page
+ok 127 - REST single page
+  ---
+  duration_ms: 1.2888
+  type: 'test'
+  ...
+# Subtest: REST multiple pages
+ok 128 - REST multiple pages
+  ---
+  duration_ms: 0.9907
+  type: 'test'
+  ...
+# Subtest: REST pagination terminates at header total
+ok 129 - REST pagination terminates at header total
+  ---
+  duration_ms: 0.6483
+  type: 'test'
+  ...
+# Subtest: REST empty posts
+ok 130 - REST empty posts
+  ---
+  duration_ms: 0.654
+  type: 'test'
+  ...
+# Subtest: REST 404
+ok 131 - REST 404
+  ---
+  duration_ms: 0.6938
+  type: 'test'
+  ...
+# Subtest: REST 500
+ok 132 - REST 500
+  ---
+  duration_ms: 0.4163
+  type: 'test'
+  ...
+# Subtest: REST malformed JSON
+ok 133 - REST malformed JSON
+  ---
+  duration_ms: 0.8548
+  type: 'test'
+  ...
+# Subtest: REST malformed structure
+ok 134 - REST malformed structure
+  ---
+  duration_ms: 0.8188
+  type: 'test'
+  ...
+# Subtest: REST pagination max bound
+ok 135 - REST pagination max bound
+  ---
+  duration_ms: 1.1599
+  type: 'test'
+  ...
+# Subtest: REST network failure
+ok 136 - REST network failure
+  ---
+  duration_ms: 0.6131
+  type: 'test'
+  ...
+# Subtest: REST timeout aborts without retry
+ok 137 - REST timeout aborts without retry
+  ---
+  duration_ms: 60.7812
+  type: 'test'
+  ...
+# Subtest: REST mode wires WORDPRESS_BASE_URL into source-origin filtering
+ok 138 - REST mode wires WORDPRESS_BASE_URL into source-origin filtering
+  ---
+  duration_ms: 1.0166
+  type: 'test'
+  ...
+# Subtest: render failure leaves old output intact
+ok 139 - render failure leaves old output intact
+  ---
+  duration_ms: 12.0935
+  type: 'test'
+  ...
+# Subtest: duplicate slug leaves old output intact
+ok 140 - duplicate slug leaves old output intact
+  ---
+  duration_ms: 4.2468
+  type: 'test'
+  ...
+# Subtest: injected failure leaves old output intact
+ok 141 - injected failure leaves old output intact
+  ---
+  duration_ms: 39.4425
+  type: 'test'
+  ...
+# Subtest: publish failure rolls back both entry points
+ok 142 - publish failure rolls back both entry points
+  ---
+  duration_ms: 81.3775
+  type: 'test'
+  ...
+# Subtest: successful generation replaces full output
+ok 143 - successful generation replaces full output
+  ---
+  duration_ms: 20.0575
+  type: 'test'
+  ...
+# Subtest: no partial article set
+ok 144 - no partial article set
+  ---
+  duration_ms: 16.5779
+  type: 'test'
+  ...
+# Subtest: same input produces byte-identical files
+ok 145 - same input produces byte-identical files
+  ---
+  duration_ms: 40.7185
+  type: 'test'
+  ...
+# Subtest: generated public article contains no source-origin anchor href
+ok 146 - generated public article contains no source-origin anchor href
+  ---
+  duration_ms: 12.211
+  type: 'test'
+  ...
+# Subtest: source filtering keeps Distillery canonical
+ok 147 - source filtering keeps Distillery canonical
+  ---
+  duration_ms: 0.5787
+  type: 'test'
+  ...
+# Subtest: committed public output is fixture-free
+ok 148 - committed public output is fixture-free
+  ---
+  duration_ms: 1.6109
+  type: 'test'
+  ...
+# Subtest: legacy and canonical overview share one generated shell
+ok 149 - legacy and canonical overview share one generated shell
+  ---
+  duration_ms: 0.8506
+  type: 'test'
+  ...
+# Subtest: committed and generated News shells keep branding and cache parity
+ok 150 - committed and generated News shells keep branding and cache parity
+  ---
+  duration_ms: 2.5597
+  type: 'test'
+  ...
+# Subtest: all news templates preserve the existing footer address
+ok 151 - all news templates preserve the existing footer address
+  ---
+  duration_ms: 1.4069
+  type: 'test'
+  ...
+# Subtest: nginx directory index and strict 404 remain configured
+ok 152 - nginx directory index and strict 404 remain configured
+  ---
+  duration_ms: 0.7537
+  type: 'test'
+  ...
+# Subtest: GitHub Pages directory output is enabled
+ok 153 - GitHub Pages directory output is enabled
+  ---
+  duration_ms: 0.4675
+  type: 'test'
+  ...
+# Subtest: official Distillery D asset is byte-identical and self-contained
+ok 154 - official Distillery D asset is byte-identical and self-contained
+  ---
+  duration_ms: 14.6254
+  type: 'test'
+  ...
+# Subtest: mobile drawer uses currently enabled navigation pages in configured order
+ok 155 - mobile drawer uses currently enabled navigation pages in configured order
+  ---
+  duration_ms: 1.7902
+  type: 'test'
+  ...
+# Subtest: future disabled pages are absent from the mobile drawer model
+ok 156 - future disabled pages are absent from the mobile drawer model
+  ---
+  duration_ms: 0.2917
+  type: 'test'
+  ...
+# Subtest: shared owner performs the only navigation config request
+ok 157 - shared owner performs the only navigation config request
+  ---
+  duration_ms: 0.2643
+  type: 'test'
+  ...
+# Subtest: drawer readiness is fail-safe and initialization is idempotent
+ok 158 - drawer readiness is fail-safe and initialization is idempotent
+  ---
+  duration_ms: 0.4156
+  type: 'test'
+  ...
+# Subtest: hamburger and drawer expose required accessibility controls
+ok 159 - hamburger and drawer expose required accessibility controls
+  ---
+  duration_ms: 0.3307
+  type: 'test'
+  ...
+# Subtest: hamburger has exactly eight three-line art state contracts
+ok 160 - hamburger has exactly eight three-line art state contracts
+  ---
+  duration_ms: 1.516
+  type: 'test'
+  ...
+# Subtest: art state helper reaches all states without direct repetition
+ok 161 - art state helper reaches all states without direct repetition
+  ---
+  duration_ms: 1.3765
+  type: 'test'
+  ...
+# Subtest: art state selection occurs only on a closed to open transition
+ok 162 - art state selection occurs only on a closed to open transition
+  ---
+  duration_ms: 1.3474
+  type: 'test'
+  ...
+# Subtest: mobile header moves and restores the single existing logo deterministically
+ok 163 - mobile header moves and restores the single existing logo deterministically
+  ---
+  duration_ms: 1.064
+  type: 'test'
+  ...
+# Subtest: official D favicon and manifest are root absolute on every public page
+ok 164 - official D favicon and manifest are root absolute on every public page
+  ---
+  duration_ms: 35.1157
+  type: 'test'
+  ...
+# Subtest: mobile navigation meets touch, safe-area and reduced-motion contracts
+ok 165 - mobile navigation meets touch, safe-area and reduced-motion contracts
+  ---
+  duration_ms: 0.6492
+  type: 'test'
+  ...
+# Subtest: mobile foundation covers forms, residents, gallery and focus visibility
+ok 166 - mobile foundation covers forms, residents, gallery and focus visibility
+  ---
+  duration_ms: 0.6047
+  type: 'test'
+  ...
+# Subtest: all public navigation pages use consistent cache versions
+ok 167 - all public navigation pages use consistent cache versions
+  ---
+  duration_ms: 31.6561
+  type: 'test'
+  ...
+# Subtest: contact groups both existing links without changing other configured positions
+ok 168 - contact groups both existing links without changing other configured positions
+  ---
+  duration_ms: 4.745
+  type: 'test'
+  ...
+# Subtest: contact and feedback retain configured labels and destinations
+ok 169 - contact and feedback retain configured labels and destinations
+  ---
+  duration_ms: 2.6878
+  type: 'test'
+  ...
+# Subtest: disabled feedback leaves a direct contact link
+ok 170 - disabled feedback leaves a direct contact link
+  ---
+  duration_ms: 0.4988
+  type: 'test'
+  ...
+# Subtest: disabled contact does not hide an enabled feedback page or move it
+ok 171 - disabled contact does not hide an enabled feedback page or move it
+  ---
+  duration_ms: 0.283
+  type: 'test'
+  ...
+# Subtest: disabled and unavailable pages never gain links through grouping
+ok 172 - disabled and unavailable pages never gain links through grouping
+  ---
+  duration_ms: 0.3648
+  type: 'test'
+  ...
+# Subtest: missing availability preserves existing enabled-page compatibility
+ok 173 - missing availability preserves existing enabled-page compatibility
+  ---
+  duration_ms: 0.2582
+  type: 'test'
+  ...
+# Subtest: current feedback link remains a real accessible link with the configured destination
+ok 174 - current feedback link remains a real accessible link with the configured destination
+  ---
+  duration_ms: 0.7437
+  type: 'test'
+  ...
+# Subtest: grouping gives exactly one current-page link for contact and feedback
+ok 175 - grouping gives exactly one current-page link for contact and feedback
+  ---
+  duration_ms: 0.5615
+  type: 'test'
+  ...
+# Subtest: pages outside the menu do not mark an unrelated link as current
+ok 176 - pages outside the menu do not mark an unrelated link as current
+  ---
+  duration_ms: 0.6391
+  type: 'test'
+  ...
+# Subtest: overview keeps the editorial structure for one and multiple articles
+ok 177 - overview keeps the editorial structure for one and multiple articles
+  ---
+  duration_ms: 3.301
+  type: 'test'
+  ...
+# Subtest: overview supports image and no-image cards without placeholders
+ok 178 - overview supports image and no-image cards without placeholders
+  ---
+  duration_ms: 1.4777
+  type: 'test'
+  ...
+# Subtest: overview keeps excerpts optional and long content intact
+ok 179 - overview keeps excerpts optional and long content intact
+  ---
+  duration_ms: 0.8574
+  type: 'test'
+  ...
+# Subtest: article groups title and date in one editorial header
+ok 180 - article groups title and date in one editorial header
+  ---
+  duration_ms: 1.6719
+  type: 'test'
+  ...
+# Subtest: article omits the hero cleanly when no featured image exists
+ok 181 - article omits the hero cleanly when no featured image exists
+  ---
+  duration_ms: 1.332
+  type: 'test'
+  ...
+# Subtest: news CSS defines the core editorial and responsive contracts
+ok 182 - news CSS defines the core editorial and responsive contracts
+  ---
+  duration_ms: 0.6209
+  type: 'test'
+  ...
+# Subtest: news visual design avoids corporate card decoration
+ok 183 - news visual design avoids corporate card decoration
+  ---
+  duration_ms: 0.3336
+  type: 'test'
+  ...
+# Subtest: renderer advances only the News stylesheet cache contract
+ok 184 - renderer advances only the News stylesheet cache contract
+  ---
+  duration_ms: 1.0451
+  type: 'test'
+  ...
+# Subtest: legacy logo becomes a home link while preserving the nodes moved by mobile navigation
+ok 185 - legacy logo becomes a home link while preserving the nodes moved by mobile navigation
+  ---
+  duration_ms: 2.9427
+  type: 'test'
+  ...
+# Subtest: reinitialization keeps a single scroll button and the existing logo link
+ok 186 - reinitialization keeps a single scroll button and the existing logo link
+  ---
+  duration_ms: 0.3808
+  type: 'test'
+  ...
+# Subtest: scroll action stays on the current deep event URL and honors changed motion preferences
+ok 187 - scroll action stays on the current deep event URL and honors changed motion preferences
+  ---
+  duration_ms: 6.7791
+  type: 'test'
+  ...
+# Subtest: reduced motion scrolls immediately even if a page uses smooth scrolling
+ok 188 - reduced motion scrolls immediately even if a page uses smooth scrolling
+  ---
+  duration_ms: 0.5598
+  type: 'test'
+  ...
+# Subtest: Gallery heading uses the compact public heading contract
+ok 189 - Gallery heading uses the compact public heading contract
+  ---
+  duration_ms: 1.9383
+  type: 'test'
+  ...
+# Subtest: Feedback has one labelled public H1 without changing its form contract
+ok 190 - Feedback has one labelled public H1 without changing its form contract
+  ---
+  duration_ms: 0.7229
+  type: 'test'
+  ...
+# Subtest: About uses the requested H1 and keeps Club below it as H2
+ok 191 - About uses the requested H1 and keeps Club below it as H2
+  ---
+  duration_ms: 0.3757
+  type: 'test'
+  ...
+# Subtest: History keeps Origins below its block-level H1
+ok 192 - History keeps Origins below its block-level H1
+  ---
+  duration_ms: 0.2766
+  type: 'test'
+  ...
+# Subtest: heading fix introduces no unsafe runtime primitives or URL schemes
+ok 193 - heading fix introduces no unsafe runtime primitives or URL schemes
+  ---
+  duration_ms: 0.4903
+  type: 'test'
+  ...
+# Subtest: public pages use the official Distillery SVG logo
+ok 194 - public pages use the official Distillery SVG logo
+  ---
+  duration_ms: 31.6039
+  type: 'test'
+  ...
+# Subtest: official SVG logo pages cancel the legacy negative margin
+ok 195 - official SVG logo pages cancel the legacy negative margin
+  ---
+  duration_ms: 10.6831
+  type: 'test'
+  ...
+# Subtest: official Distillery logo is a self-contained SVG
+ok 196 - official Distillery logo is a self-contained SVG
+  ---
+  duration_ms: 3.2404
+  type: 'test'
+  ...
+# Subtest: Gallery has its production canonical
+ok 197 - Gallery has its production canonical
+  ---
+  duration_ms: 2.0971
+  type: 'test'
+  ...
+# Subtest: Gallery remains noindex while committed gallery dataset has no published playlists
+ok 198 - Gallery remains noindex while committed gallery dataset has no published playlists
+  ---
+  duration_ms: 0.4749
+  type: 'test'
+  ...
+# Subtest: Gallery has complete OpenGraph metadata
+ok 199 - Gallery has complete OpenGraph metadata
+  ---
+  duration_ms: 0.5705
+  type: 'test'
+  ...
+# Subtest: Gallery has a large Twitter card using the existing social preview
+ok 200 - Gallery has a large Twitter card using the existing social preview
+  ---
+  duration_ms: 0.2756
+  type: 'test'
+  ...
+# Subtest: Gallery has manifest and theme color metadata
+ok 201 - Gallery has manifest and theme color metadata
+  ---
+  duration_ms: 0.3596
+  type: 'test'
+  ...
+# Subtest: Gallery initial HTML contains exactly one Gallery H1 inside its render root
+ok 202 - Gallery initial HTML contains exactly one Gallery H1 inside its render root
+  ---
+  duration_ms: 0.3841
+  type: 'test'
+  ...
+# Subtest: Gallery renderer replaces its root with exactly one H1 in every runtime path
+ok 203 - Gallery renderer replaces its root with exactly one H1 in every runtime path
+  ---
+  duration_ms: 0.4906
+  type: 'test'
+  ...
+# Subtest: Gallery is absent from sitemap while the committed dataset has no published playlists
+ok 204 - Gallery is absent from sitemap while the committed dataset has no published playlists
+  ---
+  duration_ms: 3.7135
+  type: 'test'
+  ...
+# Subtest: Feedback is noindex follow and keeps its production canonical
+ok 205 - Feedback is noindex follow and keeps its production canonical
+  ---
+  duration_ms: 0.7527
+  type: 'test'
+  ...
+# Subtest: Feedback is absent from sitemap
+ok 206 - Feedback is absent from sitemap
+  ---
+  duration_ms: 2.622
+  type: 'test'
+  ...
+# Subtest: Feedback form contract remains present
+ok 207 - Feedback form contract remains present
+  ---
+  duration_ms: 0.5963
+  type: 'test'
+  ...
+# Subtest: Feedback thanks remains noindex follow
+ok 208 - Feedback thanks remains noindex follow
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: Production robots remains crawlable and declares its production sitemap once
+ok 209 - Production robots remains crawlable and declares its production sitemap once
+  ---
+  duration_ms: 0.3364
+  type: 'test'
+  ...
+# Subtest: Sitemap retains central public and legal URLs
+ok 210 - Sitemap retains central public and legal URLs
+  ---
+  duration_ms: 0.4924
+  type: 'test'
+  ...
+# Subtest: Sitemap retains the News overview URL
+ok 211 - Sitemap retains the News overview URL
+  ---
+  duration_ms: 0.5084
+  type: 'test'
+  ...
+# Subtest: WordPress News sitemap sync preserves the new non-News indexability policy
+ok 212 - WordPress News sitemap sync preserves the new non-News indexability policy
+  ---
+  duration_ms: 4.4903
+  type: 'test'
+  ...
+# Subtest: Affected pages contain no staging canonical
+ok 213 - Affected pages contain no staging canonical
+  ---
+  duration_ms: 0.2088
+  type: 'test'
+  ...
+# Subtest: reference audit catches browser imports of unpublished mjs scripts
+ok 214 - reference audit catches browser imports of unpublished mjs scripts
+  ---
+  duration_ms: 36.4298
+  type: 'test'
+  ...
+# Subtest: Admin renderer stays public with one shared implementation and fully busted loader chain
+ok 215 - Admin renderer stays public with one shared implementation and fully busted loader chain
+  ---
+  duration_ms: 2.3646
+  type: 'test'
+  ...
+# Subtest: legacy event page retains noindex and functioning legal footer links
+ok 216 - legacy event page retains noindex and functioning legal footer links
+  ---
+  duration_ms: 0.8326
+  type: 'test'
+  ...
+# Subtest: Docker publishes exactly the positive sources, never the repository or blanket public directory
+ok 217 - Docker publishes exactly the positive sources, never the repository or blanket public directory
+  ---
+  duration_ms: 0.6743
+  type: 'test'
+  ...
+# Subtest: new internal namespaces cannot become public; internal Admin notes are excluded too
+ok 218 - new internal namespaces cannot become public; internal Admin notes are excluded too
+  ---
+  duration_ms: 0.4872
+  type: 'test'
+  ...
+# Subtest: public inventory preserves references, applications, generated families, assets and runtime JSON
+ok 219 - public inventory preserves references, applications, generated families, assets and runtime JSON
+  ---
+  duration_ms: 868.1112
+  type: 'test'
+  ...
+# Subtest: Docker build-only inputs, default live and staging robots/sitemap policies remain explicit
+ok 220 - Docker build-only inputs, default live and staging robots/sitemap policies remain explicit
+  ---
+  duration_ms: 0.7823
+  type: 'test'
+  ...
+# Subtest: exact-head read-only smoke runs inventory, filesystem and HTTP checks for both real images
+ok 221 - exact-head read-only smoke runs inventory, filesystem and HTTP checks for both real images
+  ---
+  duration_ms: 0.2249
+  type: 'test'
+  ...
+# Subtest: safe Resident ID, canonical URL and output path use the explicit ID
+ok 222 - safe Resident ID, canonical URL and output path use the explicit ID
+  ---
+  duration_ms: 1.5594
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: ""
+ok 223 - unsafe Resident ID rejected: ""
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "."
+ok 224 - unsafe Resident ID rejected: "."
+  ---
+  duration_ms: 0.1627
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: ".."
+ok 225 - unsafe Resident ID rejected: ".."
+  ---
+  duration_ms: 0.1035
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "../x"
+ok 226 - unsafe Resident ID rejected: "../x"
+  ---
+  duration_ms: 0.1129
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "x/y"
+ok 227 - unsafe Resident ID rejected: "x/y"
+  ---
+  duration_ms: 0.0996
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "x\\\\y"
+ok 228 - unsafe Resident ID rejected: "x\\\\y"
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "a b"
+ok 229 - unsafe Resident ID rejected: "a b"
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "%2e%2e"
+ok 230 - unsafe Resident ID rejected: "%2e%2e"
+  ---
+  duration_ms: 0.7538
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "%2f"
+ok 231 - unsafe Resident ID rejected: "%2f"
+  ---
+  duration_ms: 0.4308
+  type: 'test'
+  ...
+# Subtest: unsafe Resident ID rejected: "x\\u0000y"
+ok 232 - unsafe Resident ID rejected: "x\\u0000y"
+  ---
+  duration_ms: 0.1624
+  type: 'test'
+  ...
+# Subtest: case-folded Resident output collision is rejected
+ok 233 - case-folded Resident output collision is rejected
+  ---
+  duration_ms: 2.5672
+  type: 'test'
+  ...
+# Subtest: public projection is an explicit allowlist
+ok 234 - public projection is an explicit allowlist
+  ---
+  duration_ms: 0.9797
+  type: 'test'
+  ...
+# Subtest: HTML and artifact output are deterministic
+ok 235 - HTML and artifact output are deterministic
+  ---
+  duration_ms: 7.717
+  type: 'test'
+  ...
+# Subtest: title, canonical, OG, Twitter and static H1 are individual and escaped
+ok 236 - title, canonical, OG, Twitter and static H1 are individual and escaped
+  ---
+  duration_ms: 0.8323
+  type: 'test'
+  ...
+# Subtest: content and link attributes are HTML escaped and external links hardened
+ok 237 - content and link attributes are HTML escaped and external links hardened
+  ---
+  duration_ms: 0.432
+  type: 'test'
+  ...
+# Subtest: meta description prioritizes press text then bio then deterministic fallback
+ok 238 - meta description prioritizes press text then bio then deterministic fallback
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: meta description normalizes whitespace and truncates at a useful boundary
+ok 239 - meta description normalizes whitespace and truncates at a useful boundary
+  ---
+  duration_ms: 0.2451
+  type: 'test'
+  ...
+# Subtest: image priority resolves local paths to an absolute social image
+ok 240 - image priority resolves local paths to an absolute social image
+  ---
+  duration_ms: 0.337
+  type: 'test'
+  ...
+# Subtest: photos fallback to photos then imageUrl and reject data/blob URLs
+ok 241 - photos fallback to photos then imageUrl and reject data/blob URLs
+  ---
+  duration_ms: 0.3745
+  type: 'test'
+  ...
+# Subtest: primary public profile fields are present without residents JSON fetch
+ok 242 - primary public profile fields are present without residents JSON fetch
+  ---
+  duration_ms: 0.3043
+  type: 'test'
+  ...
+# Subtest: published releases include all public details and escaped values
+ok 243 - published releases include all public details and escaped values
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: published=false releases and their news are excluded
+ok 244 - published=false releases and their news are excluded
+  ---
+  duration_ms: 0.2542
+  type: 'test'
+  ...
+# Subtest: every published release is emitted rather than a five-item preview
+ok 245 - every published release is emitted rather than a five-item preview
+  ---
+  duration_ms: 0.4676
+  type: 'test'
+  ...
+# Subtest: portal invite code unknown fields and raw embeds never reach any HTML surface
+ok 246 - portal invite code unknown fields and raw embeds never reach any HTML surface
+  ---
+  duration_ms: 0.4022
+  type: 'test'
+  ...
+# Subtest: deep output uses the existing shell owners and no Resident entity JSON-LD
+ok 247 - deep output uses the existing shell owners and no Resident entity JSON-LD
+  ---
+  duration_ms: 0.225
+  type: 'test'
+  ...
+# Subtest: Resident sitemap owner replaces only Resident profile URLs and adds no lastmod
+ok 248 - Resident sitemap owner replaces only Resident profile URLs and adds no lastmod
+  ---
+  duration_ms: 4.4183
+  type: 'test'
+  ...
+# Subtest: Resident sitemap update preserves root, overview, Event and News URL blocks
+ok 249 - Resident sitemap update preserves root, overview, Event and News URL blocks
+  ---
+  duration_ms: 5.2228
+  type: 'test'
+  ...
+# Subtest: Event sitemap updater preserves Resident profile URLs
+ok 250 - Event sitemap updater preserves Resident profile URLs
+  ---
+  duration_ms: 4.9988
+  type: 'test'
+  ...
+# Subtest: News sitemap updater preserves Resident profile URLs
+ok 251 - News sitemap updater preserves Resident profile URLs
+  ---
+  duration_ms: 6.501
+  type: 'test'
+  ...
+# Subtest: all production Residents create exactly one safe page and sitemap URL
+ok 252 - all production Residents create exactly one safe page and sitemap URL
+  ---
+  duration_ms: 10.897
+  type: 'test'
+  ...
+# Subtest: generator reads only the exact residents JSON contract
+ok 253 - generator reads only the exact residents JSON contract
+  ---
+  duration_ms: 67.6992
+  type: 'test'
+  ...
+# Subtest: stale owned Resident page removal and second run no change
+ok 254 - stale owned Resident page removal and second run no change
+  ---
+  duration_ms: 80.3452
+  type: 'test'
+  ...
+# Subtest: unknown foreign Resident output fails closed without deletion
+ok 255 - unknown foreign Resident output fails closed without deletion
+  ---
+  duration_ms: 4.9799
+  type: 'test'
+  ...
+# Subtest: check mode reports drift without mutating output
+ok 256 - check mode reports drift without mutating output
+  ---
+  duration_ms: 31.6839
+  type: 'test'
+  ...
+# Subtest: expected Resident count mismatch fails before output is written
+ok 257 - expected Resident count mismatch fails before output is written
+  ---
+  duration_ms: 37.2051
+  type: 'test'
+  ...
+# Subtest: legacy Resident query and B1 internal links remain unchanged
+ok 258 - legacy Resident query and B1 internal links remain unchanged
+  ---
+  duration_ms: 0.6336
+  type: 'test'
+  ...
+# Subtest: resident releases stays functional and is noindex follow
+ok 259 - resident releases stays functional and is noindex follow
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: committed Resident pages exactly match the deterministic production artifacts
+ok 260 - committed Resident pages exactly match the deterministic production artifacts
+  ---
+  duration_ms: 6.0065
+  type: 'test'
+  ...
+# Subtest: default navigation contains every supported page once
+ok 261 - default navigation contains every supported page once
+  ---
+  duration_ms: 3.509
+  type: 'test'
+  ...
+# Subtest: committed navigation is valid and enabled pages are available
+ok 262 - committed navigation is valid and enabled pages are available
+  ---
+  duration_ms: 0.7402
+  type: 'test'
+  ...
+# Subtest: remaining future page types stay unavailable and cannot be enabled
+ok 263 - remaining future page types stay unavailable and cannot be enabled
+  ---
+  duration_ms: 0.3894
+  type: 'test'
+  ...
+# Subtest: unavailable page cannot be enabled
+ok 264 - unavailable page cannot be enabled
+  ---
+  duration_ms: 0.9257
+  type: 'test'
+  ...
+# Subtest: unavailable page cannot be home page
+ok 265 - unavailable page cannot be home page
+  ---
+  duration_ms: 0.4961
+  type: 'test'
+  ...
+# Subtest: available disabled page is valid when it is not home page
+ok 266 - available disabled page is valid when it is not home page
+  ---
+  duration_ms: 0.3481
+  type: 'test'
+  ...
+# Subtest: available enabled page can be home page
+ok 267 - available enabled page can be home page
+  ---
+  duration_ms: 0.375
+  type: 'test'
+  ...
+# Subtest: missing availability uses safe compatibility defaults
+ok 268 - missing availability uses safe compatibility defaults
+  ---
+  duration_ms: 0.3831
+  type: 'test'
+  ...
+# Subtest: duplicate ids are rejected
+ok 269 - duplicate ids are rejected
+  ---
+  duration_ms: 0.5902
+  type: 'test'
+  ...
+# Subtest: empty enabled set is rejected
+ok 270 - empty enabled set is rejected
+  ---
+  duration_ms: 0.8766
+  type: 'test'
+  ...
+# Subtest: inactive home page is rejected
+ok 271 - inactive home page is rejected
+  ---
+  duration_ms: 3.0983
+  type: 'test'
+  ...
+# Subtest: unknown fields survive normalization
+ok 272 - unknown fields survive normalization
+  ---
+  duration_ms: 0.414
+  type: 'test'
+  ...
+# Subtest: moving a page normalizes unique order values
+ok 273 - moving a page normalizes unique order values
+  ---
+  duration_ms: 0.6223
+  type: 'test'
+  ...
+# Subtest: unavailable page can still move in prepared order
+ok 274 - unavailable page can still move in prepared order
+  ---
+  duration_ms: 0.3661
+  type: 'test'
+  ...
+# Subtest: admin marks unavailable controls disabled without disabling order controls
+ok 275 - admin marks unavailable controls disabled without disabling order controls
+  ---
+  duration_ms: 0.601
+  type: 'test'
+  ...
+# Subtest: valid distinct positive safe Page IDs and source
+ok 276 - valid distinct positive safe Page IDs and source
+  ---
+  duration_ms: 5.0811
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId undefined before fetch
+ok 277 - config rejects aboutPageId undefined before fetch
+  ---
+  duration_ms: 0.6973
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId "" before fetch
+ok 278 - config rejects aboutPageId "" before fetch
+  ---
+  duration_ms: 0.1802
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId 0 before fetch
+ok 279 - config rejects aboutPageId 0 before fetch
+  ---
+  duration_ms: 0.1494
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId -1 before fetch
+ok 280 - config rejects aboutPageId -1 before fetch
+  ---
+  duration_ms: 0.4227
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId 1.5 before fetch
+ok 281 - config rejects aboutPageId 1.5 before fetch
+  ---
+  duration_ms: 0.1605
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId "abc" before fetch
+ok 282 - config rejects aboutPageId "abc" before fetch
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId "1x" before fetch
+ok 283 - config rejects aboutPageId "1x" before fetch
+  ---
+  duration_ms: 0.1645
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId " 1" before fetch
+ok 284 - config rejects aboutPageId " 1" before fetch
+  ---
+  duration_ms: 0.4556
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId "01" before fetch
+ok 285 - config rejects aboutPageId "01" before fetch
+  ---
+  duration_ms: 0.5599
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId "1\\n" before fetch
+ok 286 - config rejects aboutPageId "1\\n" before fetch
+  ---
+  duration_ms: 0.2409
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId 9007199254740992 before fetch
+ok 287 - config rejects aboutPageId 9007199254740992 before fetch
+  ---
+  duration_ms: 0.1303
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId null before fetch
+ok 288 - config rejects aboutPageId null before fetch
+  ---
+  duration_ms: 0.1171
+  type: 'test'
+  ...
+# Subtest: config rejects aboutPageId true before fetch
+ok 289 - config rejects aboutPageId true before fetch
+  ---
+  duration_ms: 0.0938
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId undefined before fetch
+ok 290 - config rejects historyPageId undefined before fetch
+  ---
+  duration_ms: 0.1081
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId "" before fetch
+ok 291 - config rejects historyPageId "" before fetch
+  ---
+  duration_ms: 0.0965
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId 0 before fetch
+ok 292 - config rejects historyPageId 0 before fetch
+  ---
+  duration_ms: 0.0984
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId -1 before fetch
+ok 293 - config rejects historyPageId -1 before fetch
+  ---
+  duration_ms: 0.0958
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId 1.5 before fetch
+ok 294 - config rejects historyPageId 1.5 before fetch
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId "abc" before fetch
+ok 295 - config rejects historyPageId "abc" before fetch
+  ---
+  duration_ms: 0.1023
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId "1x" before fetch
+ok 296 - config rejects historyPageId "1x" before fetch
+  ---
+  duration_ms: 0.1772
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId " 1" before fetch
+ok 297 - config rejects historyPageId " 1" before fetch
+  ---
+  duration_ms: 0.1316
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId "01" before fetch
+ok 298 - config rejects historyPageId "01" before fetch
+  ---
+  duration_ms: 0.1052
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId "1\\n" before fetch
+ok 299 - config rejects historyPageId "1\\n" before fetch
+  ---
+  duration_ms: 0.0953
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId 9007199254740992 before fetch
+ok 300 - config rejects historyPageId 9007199254740992 before fetch
+  ---
+  duration_ms: 0.1085
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId null before fetch
+ok 301 - config rejects historyPageId null before fetch
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: config rejects historyPageId true before fetch
+ok 302 - config rejects historyPageId true before fetch
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"historyPageId":11}
+ok 303 - invalid config fails closed {"historyPageId":11}
+  ---
+  duration_ms: 0.2901
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"environment":"live"}
+ok 304 - invalid config fails closed {"environment":"live"}
+  ---
+  duration_ms: 0.1532
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"environment":""}
+ok 305 - invalid config fails closed {"environment":""}
+  ---
+  duration_ms: 0.2246
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"wordpressBaseUrl":""}
+ok 306 - invalid config fails closed {"wordpressBaseUrl":""}
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"wordpressBaseUrl":"javascript:x"}
+ok 307 - invalid config fails closed {"wordpressBaseUrl":"javascript:x"}
+  ---
+  duration_ms: 0.1641
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"wordpressBaseUrl":"https://user:pass@cms.example"}
+ok 308 - invalid config fails closed {"wordpressBaseUrl":"https://user:pass@cms.example"}
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: invalid config fails closed {"wordpressBaseUrl":"https://cms.example?q=1"}
+ok 309 - invalid config fails closed {"wordpressBaseUrl":"https://cms.example?q=1"}
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: REST uses exact public Page endpoints, no credentials, rejects redirects
+ok 310 - REST uses exact public Page endpoints, no credentials, rejects redirects
+  ---
+  duration_ms: 3.1249
+  type: 'test'
+  ...
+# Subtest: Page draft rejected
+ok 311 - Page draft rejected
+  ---
+  duration_ms: 0.2741
+  type: 'test'
+  ...
+# Subtest: Page private rejected
+ok 312 - Page private rejected
+  ---
+  duration_ms: 0.1471
+  type: 'test'
+  ...
+# Subtest: Page trash rejected
+ok 313 - Page trash rejected
+  ---
+  duration_ms: 0.0816
+  type: 'test'
+  ...
+# Subtest: Page future rejected
+ok 314 - Page future rejected
+  ---
+  duration_ms: 0.0758
+  type: 'test'
+  ...
+# Subtest: Page undefined rejected
+ok 315 - Page undefined rejected
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: invalid Page model null
+ok 316 - invalid Page model null
+  ---
+  duration_ms: 0.1165
+  type: 'test'
+  ...
+# Subtest: invalid Page model []
+ok 317 - invalid Page model []
+  ---
+  duration_ms: 0.0653
+  type: 'test'
+  ...
+# Subtest: invalid Page model {}
+ok 318 - invalid Page model {}
+  ---
+  duration_ms: 0.0669
+  type: 'test'
+  ...
+# Subtest: invalid Page model {"id":99,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<h2>Fixture</h2><p>Editorial</p>"},"modified":"2026-10-11T10:00:00"}
+ok 319 - invalid Page model {"id":99,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<h2>Fixture</h2><p>Editorial</p>"},"modified":"2026-10-11T10:00:00"}
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{},"modified":"2026-10-11T10:00:00"}
+ok 320 - invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{},"modified":"2026-10-11T10:00:00"}
+  ---
+  duration_ms: 0.0705
+  type: 'test'
+  ...
+# Subtest: invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":""},"modified":"2026-10-11T10:00:00"}
+ok 321 - invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":""},"modified":"2026-10-11T10:00:00"}
+  ---
+  duration_ms: 0.1994
+  type: 'test'
+  ...
+# Subtest: invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<script>only script</script>"},"modified":"2026-10-11T10:00:00"}
+ok 322 - invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<script>only script</script>"},"modified":"2026-10-11T10:00:00"}
+  ---
+  duration_ms: 0.1565
+  type: 'test'
+  ...
+# Subtest: invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<h2>Fixture</h2><p>Editorial</p>"},"modified":"2026-02-30T00:00:00"}
+ok 323 - invalid Page model {"id":11,"status":"publish","title":{"rendered":"CMS title"},"content":{"rendered":"<h2>Fixture</h2><p>Editorial</p>"},"modified":"2026-02-30T00:00:00"}
+  ---
+  duration_ms: 0.2713
+  type: 'test'
+  ...
+# Subtest: REST HTTP 404
+ok 324 - REST HTTP 404
+  ---
+  duration_ms: 0.4815
+  type: 'test'
+  ...
+# Subtest: REST HTTP 500
+ok 325 - REST HTTP 500
+  ---
+  duration_ms: 0.1787
+  type: 'test'
+  ...
+# Subtest: REST invalid JSON
+ok 326 - REST invalid JSON
+  ---
+  duration_ms: 0.322
+  type: 'test'
+  ...
+# Subtest: REST network failure
+ok 327 - REST network failure
+  ---
+  duration_ms: 0.2315
+  type: 'test'
+  ...
+# Subtest: timeout includes response body, no retry
+ok 328 - timeout includes response body, no retry
+  ---
+  duration_ms: 31.6059
+  type: 'test'
+  ...
+# Subtest: timeout during fetch
+ok 329 - timeout during fetch
+  ---
+  duration_ms: 13.9398
+  type: 'test'
+  ...
+# Subtest: H1 fails before News sanitizer can strip it: <h1>Heading</h1>
+ok 330 - H1 fails before News sanitizer can strip it: <h1>Heading</h1>
+  ---
+  duration_ms: 0.4099
+  type: 'test'
+  ...
+# Subtest: H1 fails before News sanitizer can strip it: <H1 class="x">Heading</H1>
+ok 331 - H1 fails before News sanitizer can strip it: <H1 class="x">Heading</H1>
+  ---
+  duration_ms: 0.097
+  type: 'test'
+  ...
+# Subtest: shared sanitizer strips active content, unsafe schemes and handlers
+ok 332 - shared sanitizer strips active content, unsafe schemes and handlers
+  ---
+  duration_ms: 1.0205
+  type: 'test'
+  ...
+# Subtest: safe editorial markup and inline images retained; no featured image placement
+ok 333 - safe editorial markup and inline images retained; no featured image placement
+  ---
+  duration_ms: 0.5528
+  type: 'test'
+  ...
+# Subtest: about.html managed block only, immutable shell/H1/metadata/includes
+ok 334 - about.html managed block only, immutable shell/H1/metadata/includes
+  ---
+  duration_ms: 1.3917
+  type: 'test'
+  ...
+# Subtest: history.html managed block only, immutable shell/H1/metadata/includes
+ok 335 - history.html managed block only, immutable shell/H1/metadata/includes
+  ---
+  duration_ms: 0.556
+  type: 'test'
+  ...
+# Subtest: exact two outputs, no arbitrary output or model
+ok 336 - exact two outputs, no arbitrary output or model
+  ---
+  duration_ms: 0.5823
+  type: 'test'
+  ...
+# Subtest: about.html centrally GENERATED
+ok 337 - about.html centrally GENERATED
+  ---
+  duration_ms: 0.1147
+  type: 'test'
+  ...
+# Subtest: history.html centrally GENERATED
+ok 338 - history.html centrally GENERATED
+  ---
+  duration_ms: 0.063
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects contact.html
+ok 339 - Pages scope rejects contact.html
+  ---
+  duration_ms: 0.1214
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects index.html
+ok 340 - Pages scope rejects index.html
+  ---
+  duration_ms: 0.0716
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects news.html
+ok 341 - Pages scope rejects news.html
+  ---
+  duration_ms: 0.0662
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects sitemap.xml
+ok 342 - Pages scope rejects sitemap.xml
+  ---
+  duration_ms: 0.0633
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects impressum.html
+ok 343 - Pages scope rejects impressum.html
+  ---
+  duration_ms: 0.0597
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects datenschutz.html
+ok 344 - Pages scope rejects datenschutz.html
+  ---
+  duration_ms: 0.0584
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects feedback.html
+ok 345 - Pages scope rejects feedback.html
+  ---
+  duration_ms: 0.0569
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects public/site/data/site-navigation.json
+ok 346 - Pages scope rejects public/site/data/site-navigation.json
+  ---
+  duration_ms: 0.0652
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects about.html/x
+ok 347 - Pages scope rejects about.html/x
+  ---
+  duration_ms: 0.062
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects events/a/index.html
+ok 348 - Pages scope rejects events/a/index.html
+  ---
+  duration_ms: 0.2165
+  type: 'test'
+  ...
+# Subtest: Pages scope rejects assets/a.js
+ok 349 - Pages scope rejects assets/a.js
+  ---
+  duration_ms: 0.1042
+  type: 'test'
+  ...
+1..349
+# tests 349
+# suites 0
+# pass 349
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1271.8861

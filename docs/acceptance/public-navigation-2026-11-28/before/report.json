@@ -1,0 +1,457 @@
+{
+  "version": "156.0.8078.81",
+  "base": "http://127.0.0.1:4173",
+  "results": [
+    {
+      "width": 1440,
+      "name": "page-layout-logo-scroll",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "dropdown-pointer-touch-keyboard",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "drawer-focus-loop",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "resize-focus",
+      "pass": false,
+      "error": "desktop focus must transfer to visible mobile toggle\n+ actual - expected\n\n+ ''\n- 'site-mobile-toggle'\n"
+    },
+    {
+      "width": 1440,
+      "name": "feedback-values",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "reduced-motion",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "month-modal-layering",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "gallery-empty-state",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "gallery-lightbox-fixture",
+      "pass": false,
+      "error": "focus must remain in image dialog\n\nfalse !== true\n"
+    },
+    {
+      "width": 1440,
+      "name": "config-failure-fallback",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "page-layout-logo-scroll",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "dropdown-pointer-touch-keyboard",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "drawer-focus-loop",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "resize-focus",
+      "pass": false,
+      "error": "desktop focus must transfer to visible mobile toggle\n+ actual - expected\n\n+ ''\n- 'site-mobile-toggle'\n"
+    },
+    {
+      "width": 390,
+      "name": "feedback-values",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "reduced-motion",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "month-modal-layering",
+      "pass": false,
+      "error": "month overlay must cover mobile header\n\nfalse !== true\n"
+    },
+    {
+      "width": 390,
+      "name": "gallery-empty-state",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "gallery-lightbox-fixture",
+      "pass": false,
+      "error": "focus must remain in image dialog\n\nfalse !== true\n"
+    },
+    {
+      "width": 390,
+      "name": "config-failure-fallback",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "page-layout-logo-scroll",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "dropdown-pointer-touch-keyboard",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "drawer-focus-loop",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "resize-focus",
+      "pass": false,
+      "error": "desktop focus must transfer to visible mobile toggle\n+ actual - expected\n\n+ ''\n- 'site-mobile-toggle'\n"
+    },
+    {
+      "width": 320,
+      "name": "feedback-values",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "reduced-motion",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "month-modal-layering",
+      "pass": false,
+      "error": "month overlay must cover mobile header\n\nfalse !== true\n"
+    },
+    {
+      "width": 320,
+      "name": "gallery-empty-state",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "gallery-lightbox-fixture",
+      "pass": false,
+      "error": "focus must remain in image dialog\n\nfalse !== true\n"
+    },
+    {
+      "width": 320,
+      "name": "config-failure-fallback",
+      "pass": true
+    }
+  ],
+  "resources": [
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 1440,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 1440,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/events/fm-1c359311-79ac-4bea-ad63-b5d29e01558f/"
+    },
+    {
+      "width": 1440,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 1440,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/index.html"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/manifest.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/manifest.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 390,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 390,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/events/fm-1c359311-79ac-4bea-ad63-b5d29e01558f/"
+    },
+    {
+      "width": 390,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 390,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/index.html"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/manifest.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/assets/distillery-d.svg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/residents/media/bigalke/photos/migrated-022d6ad43bfdf6aa.jpg",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "requestfailed",
+      "url": "http://127.0.0.1:4173/public/events/data/months/2026-11.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "width": 320,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 320,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/events/fm-1c359311-79ac-4bea-ad63-b5d29e01558f/"
+    },
+    {
+      "width": 320,
+      "type": "http",
+      "status": 503,
+      "url": "http://127.0.0.1:4173/public/site/data/site-navigation.json"
+    },
+    {
+      "width": 320,
+      "type": "console",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "page": "http://127.0.0.1:4173/index.html"
+    }
+  ],
+  "posts": [],
+  "passed": 22,
+  "failed": 8
+}
