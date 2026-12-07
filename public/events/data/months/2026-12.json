@@ -509,36 +509,6 @@
               "name": "ITALO DISCO",
               "info": "...",
               "link": ""
-            },
-            {
-              "name": "ITALO DISCO",
-              "info": "...",
-              "link": ""
-            },
-            {
-              "name": "",
-              "info": "Atalanta, Bigalke, DJ HDGDL, Mike van Götze, Nadine Talakovics, Vincent Neumann",
-              "link": ""
-            },
-            {
-              "name": "",
-              "info": "Atalanta, Bigalke, DJ HDGDL, Mike van Götze, Nadine Talakovics, Vincent Neumann",
-              "link": ""
-            },
-            {
-              "name": "",
-              "info": "Atalanta, Bigalke, DJ HDGDL, Mike van Götze, Nadine Talakovics, Vincent Neumann",
-              "link": ""
-            },
-            {
-              "name": "",
-              "info": "Atalanta, Bigalke, DJ HDGDL, Mike van Götze, Nadine Talakovics, Vincent Neumann",
-              "link": ""
-            },
-            {
-              "name": "ITALO DISCO",
-              "info": "...",
-              "link": ""
             }
           ]
         },
@@ -547,27 +517,47 @@
           "genre": "",
           "items": [
             {
-              "name": "DILIVIUS LENNI",
-              "info": "Distillery, Räucherkammer",
-              "link": ""
-            },
-            {
-              "name": "SUBMOD",
+              "name": "Submod",
               "info": "Distillery, vaertism, Daydream Records",
               "link": ""
             },
             {
-              "name": "NAPOLEON DYNAMITE",
-              "info": "Distillery, Fäncy",
+              "name": "Cynthia Matisse",
+              "info": "",
               "link": ""
             },
             {
-              "name": "",
-              "info": "Atalanta, Bigalke, DJ HDGDL, Mike van Götze, Nadine Talakovics, Vincent Neumann",
+              "name": "Paps",
+              "info": "...",
               "link": ""
             },
             {
               "name": "F.D.M.",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "TRAXX JR",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "NAPOLEON DYNAMITE",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "Goldie Palm",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "",
               "info": "",
               "link": ""
             }
@@ -583,7 +573,7 @@
               "link": ""
             },
             {
-              "name": "SUBKOØNE",
+              "name": "SubkoØne",
               "info": "LÄRM",
               "link": ""
             },
@@ -608,12 +598,12 @@
               "link": ""
             },
             {
-              "name": "NADINE TALAKOVICS",
+              "name": "Nadine Talakovics",
               "info": "Distillery",
               "link": ""
             },
             {
-              "name": "VY TRAN",
+              "name": "Vy Tran",
               "info": "Freiland, Sonntagsinstitut",
               "link": ""
             }
