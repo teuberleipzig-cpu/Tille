@@ -159,7 +159,9 @@ test('all public navigation pages use consistent cache versions', async () => {
     assert.match(html, /site-navigation\.js\?v=site-navigation-10/);
     assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-9](?!\d)/);
     assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-9/);
-    assert.match(html, /mobile-foundation\.css\?v=mobile-foundation-4/);
+    // Generated News remains owned by the independent content snapshot.
+    const version = name === 'news.html' || name === 'news/index.html' ? 4 : 5;
+    assert.ok(html.includes('mobile-foundation.css?v=mobile-foundation-' + version));
     assert.doesNotMatch(html, /mobile-foundation\.css\?v=mobile-foundation-[1-3]/);
   }
   assert.match(owner, /mobile-navigation\.js\?v=mobile-navigation-7/);

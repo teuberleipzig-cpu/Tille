@@ -1,0 +1,7 @@
+.contact-map{margin:12px 0;max-width:100%}
+.contact-map img{display:block;width:100%;height:auto;border:1px solid #999}
+.contact-map figcaption{margin-top:8px;font-size:12px;line-height:1.5}
+.contact-map figcaption a{text-decoration:underline;text-underline-offset:2px}
+.contact-map figcaption a:hover{color:#fff;background:#000}
+.contact-content .contact-map-link{padding:8px 10px;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+@media(max-width:820px){.contact-map figcaption{font-size:14px}.contact-map-link{min-height:44px}}

@@ -69,7 +69,7 @@ test('renderer advances only the News stylesheet cache contract', () => {
   for (const html of [renderOverview(posts), renderArticle(withImage)]) {
     assert.match(html, /news\.css\?v=news-foundation-2/);
     assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-9/);
-    assert.match(html, /mobile-foundation\.css\?v=mobile-foundation-4/);
+    assert.match(html, /mobile-foundation\.css\?v=mobile-foundation-5/);
     assert.match(html, /site-navigation\.js\?v=site-navigation-10/);
     assert.match(html, /tracking\.js\?v=tracking-1/);
   }

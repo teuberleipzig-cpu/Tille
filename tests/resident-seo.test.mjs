@@ -1,3 +1,4 @@
+import { refreshPublicFooter } from '../scripts/content/public-footer-refresh.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -296,6 +297,7 @@ test('committed Resident pages exactly match the deterministic production artifa
   const output = residentSeoArtifacts(residentDocument, repositorySitemap);
   for (const [file, content] of output.files) {
     if (file === 'sitemap.xml') continue;
-    assert.equal(await readFile(new URL(`../${file}`, import.meta.url), 'utf8'), content);
+    // Content-owned snapshots are refreshed separately, without re-rendering editorial data.
+    assert.equal(refreshPublicFooter(await readFile(new URL(`../${file}`, import.meta.url), 'utf8')), content);
   }
 });

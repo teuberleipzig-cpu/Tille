@@ -7,6 +7,13 @@ on:
     paths:
       - 'docker/**'
       - 'tests/public-webroot.test.mjs'
+      - 'tests/public-footer.test.mjs'
+      - 'public/site/js/public-footer.js'
+      - 'assets/maps/**'
+      - 'scripts/maps/**'
+      - 'assets/contact-map.css'
+      - 'assets/mobile-foundation.css'
+      - 'contact.html'
       - 'tests/helpers/public-webroot*.mjs'
       - 'scripts/content/**'
       - 'scripts/wordpress-pages/**'
@@ -114,6 +121,9 @@ jobs:
 
       - name: Test public navigation and page controls without external requests
         run: node --test tests/site-navigation.test.mjs tests/navigation-links.test.mjs tests/mobile-navigation.test.mjs tests/public-logo.test.mjs tests/page-controls.test.mjs
+
+      - name: Test public footer, local map and Resident rendering
+        run: node --test tests/public-footer.test.mjs tests/resident-seo.test.mjs tests/resident-directory.test.mjs tests/news-visual-design.test.mjs
 
       - name: Test positive public webroot contract
         run: node --test tests/public-webroot.test.mjs

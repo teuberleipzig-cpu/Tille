@@ -26,12 +26,12 @@ test('reference audit catches browser imports of unpublished mjs scripts', () =>
 });
 
 test('Admin renderer stays public with one shared implementation and fully busted loader chain', () => {
-  assert.match(read('public/admin/js/core/event-image-only-save.js'), /site\/js\/event-seo\.js\?v=event-seo-1/);
+  assert.match(read('public/admin/js/core/event-image-only-save.js'), /site\/js\/event-seo\.js\?v=event-seo-2/);
   assert.doesNotMatch(read('public/admin/js/core/event-image-only-save.js'), /scripts\//);
   assert.match(read('scripts/events/event-seo.mjs'), /export \* from '..\/..\/public\/site\/js\/event-seo.js/);
-  assert.match(read('public/admin/js/auto-github-load.js'), /event-image-only-save-6/);
-  assert.match(read('public/admin/js/events-meta.js'), /auto-github-load.js\?v=admin-public-renderer-1/);
-  for (const file of ['events-meta', 'auto-github-load']) assert.ok(read('public/admin/index.html').includes(file + '.js?v=admin-public-renderer-1'));
+  assert.match(read('public/admin/js/auto-github-load.js'), /event-image-only-save-7/);
+  assert.match(read('public/admin/js/events-meta.js'), /auto-github-load.js\?v=admin-public-renderer-2/);
+  for (const file of ['events-meta', 'auto-github-load']) assert.ok(read('public/admin/index.html').includes(file + '.js?v=admin-public-renderer-2'));
 });
 
 test('legacy event page retains noindex and functioning legal footer links', () => {

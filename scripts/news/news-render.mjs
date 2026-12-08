@@ -1,3 +1,4 @@
+import { renderPublicFooter } from '../../public/site/js/public-footer.js';
 import { escapeHtml } from './html-sanitize.mjs';
 import { newsArticleUrl, renderNewsArticleStructuredData } from './news-seo.mjs';
 
@@ -35,7 +36,7 @@ function shell({ title, description, canonical, content, depth = 0, ogImage = FA
 ${structuredDataMarkup}  <link rel="stylesheet" href="assets/news.css?v=news-foundation-2">
   <style>.logo{margin-left:0}</style>
   <link rel="stylesheet" href="assets/mobile-navigation.css?v=mobile-navigation-9">
-  <link rel="stylesheet" href="assets/mobile-foundation.css?v=mobile-foundation-4">
+  <link rel="stylesheet" href="assets/mobile-foundation.css?v=mobile-foundation-5">
 </head>
 <body data-site-page="news">
   <div class="page">
@@ -43,7 +44,7 @@ ${structuredDataMarkup}  <link rel="stylesheet" href="assets/news.css?v=news-fou
       <header class="logo" aria-label="Distillery"><a class="site-home-link" href="index.html" aria-label="Zur Startseite"><img src="assets/distillery-logo.svg" alt="Distillery"></a></header>
       <nav class="nav" aria-label="Hauptnavigation"><a href="index.html">Dates</a><a class="active" href="news.html">News</a><a href="residents.html">Residents</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="history.html">History</a><a href="feedback.html">Feedback</a></nav>
       ${content}
-      <footer class="footer">DISTILLERY LEIPZIG | EGGEBRECHTSTRAẞE 2 | 04103 LEIPZIG | <a href="mailto:club@distillery.de">club@distillery.de</a> | <a href="tel:+4934135597400">0341 35597400</a><small><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></small></footer>
+      ${renderPublicFooter()}
     </main>
     <aside class="sidebar" aria-hidden="true"></aside>
   </div>

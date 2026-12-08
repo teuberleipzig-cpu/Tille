@@ -1,3 +1,4 @@
+import { renderPublicFooter } from './public-footer.js?v=public-footer-1';
 import { effectiveEventId } from './event-storage-model.js?v=event-storage-model-5';
 import { eventCategory, eventDateLabel } from './event-presentation.js?v=event-presentation-3';
 import { renderEventTimetable } from './event-timetable.js?v=event-timetable-1';
@@ -198,7 +199,7 @@ export function renderEventHtml(event) {
 :root{--orange:#e49a78;--olive:#7b9ec8;--yellow:#e8cb7a;--grey:#d9d9d9}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.12}a{color:inherit;text-decoration:none}.page{width:800px;min-height:100vh;display:grid;grid-template-columns:606px 194px;background:#fff}.main{padding:18px 58px 14px 30px;background:#fff}.sidebar{background:#000;color:#fff;padding:93px 14px 14px 24px;min-height:100vh}.logo{width:280px;height:78px;margin:0 0 8px}.logo img{display:block;width:280px;height:78px;object-fit:contain}.nav{width:520px;margin-bottom:30px;font-size:13px;font-weight:900;text-transform:uppercase;line-height:1.13}.nav a{display:inline-block;padding:0 2px;margin:0 1px 3px 0;background:var(--grey);color:#000}.nav a:hover,.nav a.active{color:#fff;background:#000}.back-link{display:inline-block;margin-bottom:8px;padding:1px 3px;background:var(--grey);font-weight:700;line-height:1.25}.back-link:hover{background:#000;color:#fff}.event{max-width:518px}.event-hero{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px}.event-title{margin:0 0 10px;font-size:18px;font-weight:900;line-height:1.02;text-transform:uppercase}.event-title span{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 4px 0 0}.event-title.orange span{background:var(--orange)}.event-title.olive span{background:var(--olive)}.event-title.yellow span{background:var(--yellow)}.event-section{margin-top:4px}.label{margin-top:3px}.genre{font-style:italic}.line strong{font-size:16px;font-weight:900}.artist-link:hover{background:#000;color:#fff}.event-description{margin-top:18px;max-width:435px;line-height:1.22;white-space:pre-wrap}.footer{margin-top:92px;font-size:11px;font-weight:900;text-transform:uppercase}.footer small{display:block;margin-top:4px;font-size:10px;font-weight:400;text-transform:none}.footer a:hover{background:#000;color:#fff}@media(max-width:820px){.page{width:100%;grid-template-columns:1fr}.main{padding-right:24px}.sidebar{padding-top:24px;min-height:0}.nav{width:auto}}
 </style>
 <link rel="stylesheet" href="assets/mobile-navigation.css?v=mobile-navigation-9">
-<link rel="stylesheet" href="assets/mobile-foundation.css?v=mobile-foundation-4">
+<link rel="stylesheet" href="assets/mobile-foundation.css?v=mobile-foundation-5">
 <link rel="stylesheet" href="assets/event-categories.css?v=event-categories-1">
 ${tagsHtml ? '<link rel="stylesheet" href="assets/event-tags.css?v=event-tags-1">\n' : ''}${timetableHtml ? '<link rel="stylesheet" href="assets/event-timetable.css?v=event-timetable-1">\n' : ''}</head>
 <body data-site-page="dates">
@@ -211,7 +212,7 @@ ${hero}<article class="event">
 <h1 class="event-title" data-category="${category.key}" style="--event-color:${category.color}"><span class="event-date">${escapeHtml(displayDate)}</span> <span class="event-name">${escapeHtml(title)}</span></h1>
 ${tagsHtml}${sections}${descriptionHtml}
 </article>
-<footer class="footer">DISTILLERY LEIPZIG | EGGEBRECHTSTRAẞE 2 | 04103 LEIPZIG | <a href="mailto:club@distillery.de">club@distillery.de</a> | <a href="tel:+4934135597400">0341 35597400</a><small><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></small></footer>
+${renderPublicFooter()}
 </main>
 <aside class="sidebar" aria-hidden="true"></aside>
 </div>
