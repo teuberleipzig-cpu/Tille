@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "homePage": "dates",
+  "homePage": "home",
   "pages": [
     {
       "id": "dates",
       "label": "Dates",
-      "href": "index.html",
+      "href": "dates.html",
       "available": true,
       "enabled": true,
       "order": 1
@@ -89,6 +89,14 @@
       "available": false,
       "enabled": false,
       "order": 11
+    },
+    {
+      "id": "home",
+      "label": "Homepage (Logo)",
+      "href": "index.html",
+      "available": true,
+      "enabled": true,
+      "order": 12
     }
   ]
 }
