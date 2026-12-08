@@ -102,14 +102,14 @@ test('tag DOM owner reuses buttons and updates aria-pressed without touching inp
   renderTagFilters(root,[],new Set());assert.equal(root.hidden,true);assert.equal(root.children.length,0);
 });
 test('integration keeps independent owners, clears combined filters on search and versions active chains',()=>{
-  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'); const html=read('index.html');
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'); const html=read('dates.html');
   assert.match(html,/id="tag-filters" aria-label="Event-Tags" hidden/);
   assert.match(html,/activeCategory=null;activeTagKeys.clear\(\)/);
   assert.match(html,/searchQuery='';i.value='';const key=b.dataset.tagKey/);
   assert.match(html,/Number\(!!activeCategory\)\+activeTagKeys.size/);
   const dom=read('public/site/js/event-tag-filters.js');
   assert.doesNotMatch(dom,/innerHTML|outerHTML|setInterval|MutationObserver|category-filters|event-search|calendar/);
-  for(const p of ['index.html','event.html']) {
+  for(const p of ['dates.html','event.html']) {
     assert.match(read(p),/renderEventTags\(e\)/); assert.match(read(p),/event-tags.css\?v=event-tags-1/);
     assert.match(read(p),/event-presentation.js\?v=event-presentation-3/);
   }

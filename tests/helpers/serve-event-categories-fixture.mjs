@@ -33,7 +33,7 @@ const server = http.createServer(async (req, res) => {
     if (file.includes('\\') || file.split('/').some(part => part === '..' || part === '.')) throw new Error('unsafe path');
     let body = files.get(file);
     if (body === undefined) {
-      if (!['index.html', 'event.html', 'site.webmanifest'].includes(file) && !/^(assets|public\/site\/js)\//.test(file)) throw new Error('not in fixture');
+      if (!['index.html', 'dates.html', 'event.html', 'site.webmanifest'].includes(file) && !/^(assets|public\/site\/js)\//.test(file)) throw new Error('not in fixture');
       body = baseline ? execFileSync('git', ['show', `${baseline}:${file}`], { cwd: root }) : await readFile(path.join(root, file));
     }
     res.writeHead(200, { 'Content-Type': `${types[path.extname(file)] || 'application/octet-stream'}; charset=utf-8`,

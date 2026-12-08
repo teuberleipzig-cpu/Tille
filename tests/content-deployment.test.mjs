@@ -46,7 +46,7 @@ test('push diff handles multi-commit range and merge commit, not only HEAD paren
   assert.equal(assertNoLegacyContentWrite({ repoRoot: root, beforeSha: base.commit, codeSha: side.commit }).valid, true);
 });
 
-for (const name of ['contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
+for (const name of ['dates.html', 'contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
   'impressum.html', '404.html', 'resident-releases.html']) {
   test(`explicit static page additions/modifications/deletions allowed on main: ${name}`, async t => {
     const { root, entry } = await repo(t);

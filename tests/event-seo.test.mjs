@@ -56,7 +56,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 </urlset>
 `;
-const publicIndexHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const publicIndexHtml = await readFile(new URL('../dates.html', import.meta.url), 'utf8');
 const legacyEventHtml = await readFile(new URL('../event.html', import.meta.url), 'utf8');
 
 function jsonLdFrom(html) {

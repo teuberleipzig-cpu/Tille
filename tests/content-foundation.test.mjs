@@ -75,7 +75,7 @@ for (const path of ['index.html', 'event.html', 'assets/tracking.js', '.github/w
     assert.equal(validate([path]).valid, false);
   });
 }
-for (const path of ['contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
+for (const path of ['dates.html', 'contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
   'impressum.html', '404.html', 'resident-releases.html']) {
   test(`static public page belongs only to code: ${path}`, () => {
     const rule = classifyContentPath(path);

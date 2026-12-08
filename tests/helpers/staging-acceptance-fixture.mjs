@@ -17,7 +17,7 @@ export function acceptanceFixture() {
     } }] }
   };
   for (const month of months) documents['/' + month.path] = { events: [{ id: `fixture-${month.key}` }] };
-  const bodies = Object.fromEntries(['/', '/index.html', '/about.html', '/contact.html', '/history.html',
+  const bodies = Object.fromEntries(['/', '/index.html', '/dates.html', '/about.html', '/contact.html', '/history.html',
     '/news.html', '/residents.html', '/feedback.html', '/gallery.html', '/fixture.html',
     '/events/fixture-2026-01/'].map(path => [path, '<!doctype html><html>Fixture</html>']));
   Object.assign(bodies, {
