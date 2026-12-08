@@ -34,7 +34,7 @@ module.exports = async function adminNavigation(browser, base, output) {
     assert.equal(await row('dates').locator('[data-site-home]').isChecked(),true);
     assert.equal(await row('team').locator('[data-site-home]').isDisabled(),true);
     await row('home').locator('[data-site-home]').check();
-    await row('home').locator('[data-site-enabled]').uncheck();
+    await row('home').locator('[data-site-enabled]').click();
     assert.equal(await row('home').locator('[data-site-enabled]').isChecked(),true);
     await row('home').locator('[data-site-up]').click();
     await page.locator('[data-site-navigation-save]').click();

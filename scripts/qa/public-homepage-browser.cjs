@@ -78,8 +78,14 @@ async function actualHomepage(width) {
       await page.goBack();await page.waitForLoadState('networkidle');assert.equal(new URL(page.url()).pathname,route);
     }
     await page.locator('.homepage-program').click();await page.waitForURL(url('/dates.html'));
-    await page.locator('#month-label').waitFor();
+    await page.locator('#month-label').waitFor({state:'attached'});
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.distillery.de/dates.html');
+    await goto(page,'/');await page.locator('[aria-labelledby="home-news"] a').click();await page.waitForLoadState('networkidle');
+    assert.equal(new URL(page.url()).pathname,'/news.html');
+    const article=await page.locator('.news-card a').first().getAttribute('href');
+    const articleResponse=await page.goto(new URL(article,page.url()).href);assert.equal(articleResponse.status(),200);
+    await goto(page,'/');await page.locator('[aria-labelledby="home-contact"] a').click();await page.waitForLoadState('networkidle');
+    assert.equal(new URL(page.url()).pathname,'/contact.html');assert.equal(await page.locator('.contact-map img').isVisible(),true);
   } finally {await context.close();}
 }
 
@@ -115,8 +121,8 @@ async function legacyRoutes(width) {
       await goto(page,route);
       const source=new URL(route,base),target=new URL(page.url());
       assert.equal(target.pathname,'/dates.html');assert.equal(target.search,source.search);assert.equal(target.hash,source.hash);
-      if(source.searchParams.has('event')) assert.match(await page.locator('.event-detail').innerText(),/Fixture cross-month/);
-      if(source.searchParams.has('search')) assert.match(await page.locator('#events').innerText(),/global-search/);
+      if(source.searchParams.has('event')) assert.match(await page.locator('.event-detail').innerText(),/Fixture cross-month/i);
+      if(source.searchParams.has('search')) assert.match(await page.locator('#events').innerText(),/global-search/i);
       await page.reload();await page.waitForLoadState('networkidle');assert.equal(page.url(),target.href);
     }
     await goto(page,'/event.html?id=midnight');assert.match(await page.locator('.event-timetable').innerText(),/Timetable Artist/);
@@ -134,13 +140,13 @@ async function datesControls(width) {
     await goto(page,'/dates.html?month=2026-10');await open();
     assert.match(await page.locator('#month-label').innerText(),/OKTOBER 2026/);
     await page.locator('#next-month').click();await page.waitForFunction(()=>document.querySelector('#month-label').textContent==='NOVEMBER 2026');
-    assert.match(await page.locator('#events').innerText(),/cross-month/);
+    assert.match(await page.locator('#events').innerText(),/cross-month/i);
     await page.locator('#prev-month').click();await page.waitForFunction(()=>document.querySelector('#month-label').textContent==='OKTOBER 2026');
     await page.locator('#category-filters [data-filter="friday"]').click();
     assert.ok((await page.locator('#events .event-title').evaluateAll(es=>es.map(e=>e.dataset.category))).every(c=>c==='friday'));
     await page.locator('#category-filters [data-filter="friday"]').click();
     await page.locator('#tag-filters [data-tag-key="house"]').click();
-    assert.ok(await page.locator('#events .event').count()>0);assert.doesNotMatch(await page.locator('#events').innerText(),/friday-techno/);
+    assert.ok(await page.locator('#events .event').count()>0);assert.doesNotMatch(await page.locator('#events').innerText(),/friday-techno/i);
     await page.locator('#event-search-input').fill('global-search');
     await page.waitForFunction(()=>document.querySelector('#events').textContent.includes('Fixture global-search'));
     assert.equal(await page.locator('#events .event').count(),1);

@@ -45,7 +45,7 @@ async function check(name, fn) {
     const menu = () => page.locator(width > 820 ? 'nav.nav' : '.site-mobile-links');
     const openDrawer = async () => { if (width < 821) { await page.locator('.site-mobile-toggle').tap(); await page.locator('.site-mobile-drawer').waitFor({ state: 'visible' }); } };
     await check('page-layout-logo-scroll', async () => {
-      for (const route of ['/index.html?month=2026-11', '/contact.html', event, news]) {
+      for (const route of ['/', '/index.html', '/dates.html?month=2026-11', '/index.html?month=2026-11', '/contact.html', event, news]) {
         await goto(route);
         assert.equal(await page.locator('header.logo').count(), 1);
         assert.equal(await page.locator('.site-home-link').getAttribute('href'), 'index.html');
