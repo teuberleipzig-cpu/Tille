@@ -56,7 +56,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 </urlset>
 `;
-const publicIndexHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const publicIndexHtml = await readFile(new URL('../dates.html', import.meta.url), 'utf8');
 const legacyEventHtml = await readFile(new URL('../event.html', import.meta.url), 'utf8');
 
 function jsonLdFrom(html) {
@@ -183,7 +183,7 @@ test('deep paths use a root base and the existing site owners', () => {
   const html = renderEventHtml(fixture());
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
   assert.match(html, /<body data-site-page="dates">/);
-  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-10/);
+  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-11/);
   assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-9/);
 });
 

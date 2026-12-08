@@ -4,7 +4,7 @@ import { acceptanceClient, acceptanceFailure, acceptanceFailureMessage,
 const NAV = '/public/site/data/site-navigation.json';
 const MANIFEST = '/public/events/data/manifest.json';
 const RESIDENTS = '/public/residents/data/residents.json';
-const PAGES = ['/', '/index.html', '/about.html', '/contact.html', '/history.html',
+const PAGES = ['/', '/index.html', '/dates.html', '/about.html', '/contact.html', '/history.html',
   '/news.html', '/residents.html', '/feedback.html', '/gallery.html'];
 const APPS = [
   { path: '/public/admin/', markers: ['adminEnvironment', 'eventList'],

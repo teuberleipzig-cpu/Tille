@@ -1,5 +1,6 @@
 import { refreshPublicFooter } from '../scripts/content/public-footer-refresh.mjs';
 import assert from 'node:assert/strict';
+import { refreshHomepageHtml } from '../scripts/content/homepage-navigation-refresh.mjs';
 import test from 'node:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -179,7 +180,7 @@ test('deep output uses the existing shell owners and no Resident entity JSON-LD'
   const html = renderResidentHtml(fixture());
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
   assert.match(html, /<body data-site-page="residents">/);
-  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-10/);
+  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-11/);
   assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-9/);
   assert.match(html, /back to residents/);
   assert.doesNotMatch(html, /application\/ld\+json/);
@@ -298,6 +299,6 @@ test('committed Resident pages exactly match the deterministic production artifa
   for (const [file, content] of output.files) {
     if (file === 'sitemap.xml') continue;
     // Content-owned snapshots are refreshed separately, without re-rendering editorial data.
-    assert.equal(refreshPublicFooter(await readFile(new URL(`../${file}`, import.meta.url), 'utf8')), content);
+    assert.equal(refreshHomepageHtml(refreshPublicFooter(await readFile(new URL(`../${file}`, import.meta.url), 'utf8'))), content);
   }
 });

@@ -17,7 +17,7 @@ test('committed navigation is valid and enabled pages are available', () => {
   assert.equal(config.pages.find(page => page.id === config.homePage)?.enabled, true);
   assert.deepEqual(
     config.pages.filter(page => page.available).map(page => page.id).sort(),
-    ['dates', 'news', 'residents', 'about', 'contact', 'history', 'feedback', 'gallery'].sort()
+    ['dates', 'news', 'residents', 'about', 'contact', 'history', 'feedback', 'gallery', 'home'].sort()
   );
   assert.ok(config.pages.filter(page => page.enabled).every(page => page.available));
 });

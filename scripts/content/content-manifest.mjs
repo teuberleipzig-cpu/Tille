@@ -24,7 +24,7 @@ const rules = [
     id: `code:${tree}`, classification: 'CODE', tree, owners: ['repository-code-review']
   })),
   // Root application/static shells are code-owned; generated HTML keeps its rules above.
-  ...['index.html', 'event.html', 'residents.html', 'gallery.html',
+  ...['index.html', 'dates.html', 'event.html', 'residents.html', 'gallery.html',
     'contact.html', 'feedback.html', 'feedback-thanks.html', 'datenschutz.html',
     'impressum.html', '404.html', 'resident-releases.html',
     'robots.txt', 'robots.staging.txt', 'robots.live.txt', 'sitemap.live.xml', 'package.json'].map(exact => ({

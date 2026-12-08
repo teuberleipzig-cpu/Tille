@@ -7,7 +7,7 @@ import { renderCategoryFilters } from '../public/site/js/event-category-filters.
 import { EVENT_CATEGORIES } from '../public/site/js/event-presentation.js';
 
 const root = new URL('../', import.meta.url);
-const html = await readFile(new URL('index.html', root), 'utf8');
+const html = await readFile(new URL('dates.html', root), 'utf8');
 const css = await readFile(new URL('assets/dates-mobile.css', root), 'utf8');
 const categoryCss = await readFile(new URL('assets/event-categories.css', root), 'utf8');
 const layout = await readFile(new URL('public/site/js/dates-mobile-layout.js', root), 'utf8');

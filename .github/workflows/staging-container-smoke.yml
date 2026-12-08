@@ -27,6 +27,13 @@ on:
       - 'tests/staging-acceptance.test.mjs'
       - 'tests/helpers/staging-acceptance-fixture.mjs'
       - 'index.html'
+      - 'dates.html'
+      - 'assets/homepage.css'
+      - 'assets/images/homepage-*'
+      - 'public/site/js/homepage*.js'
+      - 'public/site/js/site-navigation-model.js'
+      - 'assets/site-navigation.js'
+      - 'tests/homepage*.test.mjs'
       - 'event.html'
       - 'feedback.html'
       - 'datenschutz.html'
@@ -124,6 +131,9 @@ jobs:
 
       - name: Test public footer, local map and Resident rendering
         run: node --test tests/public-footer.test.mjs tests/resident-seo.test.mjs tests/resident-directory.test.mjs tests/news-visual-design.test.mjs
+
+      - name: Test homepage routing, event selection and retained Dates
+        run: node --test tests/homepage-events.test.mjs tests/homepage-routing.test.mjs tests/homepage-shell.test.mjs tests/homepage-navigation.test.mjs
 
       - name: Test positive public webroot contract
         run: node --test tests/public-webroot.test.mjs

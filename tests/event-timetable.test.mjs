@@ -90,12 +90,12 @@ test('fresh Admin image save preserves timetable and only owns image',async()=>{
   assert.match(committed.files.get(`events/${id}/index.html`),/class="event-timetable"/);
 });
 test('overview retains sections; all details share renderer and active cache chain',()=>{
-  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');const html=read('index.html');
+  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');const html=read('dates.html');
   const list=html.split('function renderEvent(e)')[1].split('function renderEvents')[0];assert.doesNotMatch(list,/renderEventTimetable/);assert.match(list,/sections/);
-  for(const file of ['index.html','event.html'])assert.match(read(file),/renderEventTimetable\(e\)\|\|sections/);
+  for(const file of ['dates.html','event.html'])assert.match(read(file),/renderEventTimetable\(e\)\|\|sections/);
   assert.match(read('public/site/js/event-seo.js'),/timetableHtml \|\| renderSections/);
   for (const file of ['event-timetable.js','event-timetable-contract.js','event-contract-text.js']) {
     assert.doesNotMatch(read('public/site/js/'+file), /from\s+['"][^'"]*\.mjs/);
   }
-  for(const file of ['index.html','event.html','public/site/js/event-seo.js','public/site/js/event-storage-model.js','public/site/js/event-store.js'])assert.match(read(file),/event-timetable.js\?v=event-timetable-1/);
+  for(const file of ['dates.html','event.html','public/site/js/event-seo.js','public/site/js/event-storage-model.js','public/site/js/event-store.js'])assert.match(read(file),/event-timetable.js\?v=event-timetable-1/);
 });

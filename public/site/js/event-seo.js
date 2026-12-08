@@ -206,8 +206,8 @@ ${tagsHtml ? '<link rel="stylesheet" href="assets/event-tags.css?v=event-tags-1"
 <div class="page">
 <main class="main">
 <header class="logo" aria-label="Distillery"><a class="site-home-link" href="index.html" aria-label="Zur Startseite"><img src="assets/distillery-logo.svg" alt="Distillery"></a></header>
-<nav class="nav" aria-label="Hauptnavigation"><a class="active" href="index.html">Dates</a><a href="news.html">News</a><a href="residents.html">Residents</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="history.html">History</a><a href="feedback.html">Feedback</a><a href="gallery.html">Gallery</a></nav>
-<a class="back-link" href="index.html?month=${escapeHtml(String(event.date).slice(0, 7))}">back to dates</a>
+<nav class="nav" aria-label="Hauptnavigation"><a class="active" href="dates.html">Dates</a><a href="news.html">News</a><a href="residents.html">Residents</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="history.html">History</a><a href="feedback.html">Feedback</a><a href="gallery.html">Gallery</a></nav>
+<a class="back-link" href="dates.html?month=${escapeHtml(String(event.date).slice(0, 7))}">back to dates</a>
 ${hero}<article class="event">
 <h1 class="event-title" data-category="${category.key}" style="--event-color:${category.color}"><span class="event-date">${escapeHtml(displayDate)}</span> <span class="event-name">${escapeHtml(title)}</span></h1>
 ${tagsHtml}${sections}${descriptionHtml}
@@ -216,7 +216,7 @@ ${renderPublicFooter()}
 </main>
 <aside class="sidebar" aria-hidden="true"></aside>
 </div>
-<script type="module" src="assets/site-navigation.js?v=site-navigation-10"></script>
+<script type="module" src="assets/site-navigation.js?v=site-navigation-11"></script>
 <script src="assets/tracking.js?v=tracking-1" defer></script>
 </body>
 </html>

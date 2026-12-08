@@ -14,6 +14,7 @@ const publicPages = [
   'history.html',
   'impressum.html',
   'index.html',
+  'dates.html',
   'news.html',
   'news/index.html',
   'resident-releases.html',
@@ -30,7 +31,8 @@ test('public pages use the official Distillery SVG logo', async () => {
 
 test('official SVG logo pages cancel the legacy negative margin', async () => {
   for (const page of publicPages) {
-    const html = await readFile(new URL(page, root), 'utf8');
+    const html = await readFile(new URL(page, root), 'utf8')
+      + (page === 'index.html' ? await readFile(new URL('assets/homepage.css', root), 'utf8') : '');
     assert.doesNotMatch(html, /\.logo\{[^}]*margin(?:-left)?:\s*[^;}]*-\d+px/i);
     assert.match(html, /\.logo\{[^}]*margin(?:-left)?:\s*(?:0 0 8px )?0/i);
   }
