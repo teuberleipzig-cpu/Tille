@@ -161,6 +161,7 @@ async function datesControls(width) {
   await fs.mkdir(output,{recursive:true});
   ({browserFixture}=await import(pathToFileURL(path.resolve(__dirname,'../../tests/helpers/homepage-browser-cases.mjs')).href));
   browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+  await check(1440,'Admin navigation selection and stale save with local mocks',()=>require('./homepage-admin-browser.cjs')(browser,base,output));
   for(const width of [1440,390,320]){
     await check(width,'actual homepage, image, detail and programme links',()=>actualHomepage(width));
     await upcomingCases(width);

@@ -24,3 +24,10 @@ export function configuredHomeTarget(config, url) {
   if (!route || route === 'index.html') return null;
   return new URL(route, current).href;
 }
+
+// Home is selected through the logo; old configurations still call Dates index.html.
+export function publicNavigationConfig(config) {
+  return { ...config, pages: config.pages.filter(page => page.id !== 'home').map(page =>
+    page.id === 'dates' && ['index.html', './index.html', '/index.html', '/'].includes(page.href)
+      ? { ...page, href: 'dates.html' } : page) };
+}

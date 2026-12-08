@@ -156,7 +156,8 @@ test('mobile foundation covers forms, residents, gallery and focus visibility', 
 test('all public navigation pages use consistent cache versions', async () => {
   for (const name of publicPages) {
     const html = await readFile(new URL(name, root), 'utf8');
-    assert.match(html, /site-navigation\.js\?v=site-navigation-10/);
+    const navigationVersion = name.startsWith('news') ? 10 : 11;
+    assert.ok(html.includes('site-navigation.js?v=site-navigation-' + navigationVersion));
     assert.doesNotMatch(html, /site-navigation\.js\?v=site-navigation-[1-9](?!\d)/);
     assert.match(html, /mobile-navigation\.css\?v=mobile-navigation-9/);
     // Generated News remains owned by the independent content snapshot.

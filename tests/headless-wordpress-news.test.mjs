@@ -1,5 +1,6 @@
 import { refreshPublicFooter } from '../scripts/content/public-footer-refresh.mjs';
 import assert from 'node:assert/strict';
+import { refreshHomepageHtml } from '../scripts/content/homepage-navigation-refresh.mjs';
 import test from 'node:test';
 import { mkdtemp, readFile, readdir, rm, writeFile, mkdir } from 'node:fs/promises';
 import os from 'node:os';
@@ -85,7 +86,7 @@ const currentShellContracts = [
   /<style>\.logo\{margin-left:0\}<\/style>/,
   /mobile-navigation\.css\?v=mobile-navigation-9/,
   /mobile-foundation\.css\?v=mobile-foundation-5/,
-  /site-navigation\.js\?v=site-navigation-10/
+  /site-navigation\.js\?v=site-navigation-11/
 ];
 const staleShellContracts = /href="favicon\.svg"|distillery-logo\.png|mobile-navigation-[2-6]|mobile-foundation-2|site-navigation-[5-7]/;
 
@@ -140,7 +141,7 @@ test('committed and generated News shells keep branding and cache parity', async
   ];
   for (const html of shells) {
     // Main keeps the old generated snapshots; migrate their shell in memory only.
-    for (const contract of currentShellContracts) assert.match(refreshPublicFooter(html), contract);
+    for (const contract of currentShellContracts) assert.match(refreshHomepageHtml(refreshPublicFooter(html)), contract);
     assert.doesNotMatch(html, staleShellContracts);
   }
 });

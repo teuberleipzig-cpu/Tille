@@ -183,7 +183,7 @@ test('deep paths use a root base and the existing site owners', () => {
   const html = renderEventHtml(fixture());
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
   assert.match(html, /<body data-site-page="dates">/);
-  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-10/);
+  assert.match(html, /assets\/site-navigation\.js\?v=site-navigation-11/);
   assert.match(html, /assets\/mobile-navigation\.css\?v=mobile-navigation-9/);
 });
 

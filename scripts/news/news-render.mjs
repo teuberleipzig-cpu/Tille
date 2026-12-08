@@ -42,13 +42,13 @@ ${structuredDataMarkup}  <link rel="stylesheet" href="assets/news.css?v=news-fou
   <div class="page">
     <main class="main">
       <header class="logo" aria-label="Distillery"><a class="site-home-link" href="index.html" aria-label="Zur Startseite"><img src="assets/distillery-logo.svg" alt="Distillery"></a></header>
-      <nav class="nav" aria-label="Hauptnavigation"><a href="index.html">Dates</a><a class="active" href="news.html">News</a><a href="residents.html">Residents</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="history.html">History</a><a href="feedback.html">Feedback</a></nav>
+      <nav class="nav" aria-label="Hauptnavigation"><a href="dates.html">Dates</a><a class="active" href="news.html">News</a><a href="residents.html">Residents</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="history.html">History</a><a href="feedback.html">Feedback</a></nav>
       ${content}
       ${renderPublicFooter()}
     </main>
     <aside class="sidebar" aria-hidden="true"></aside>
   </div>
-  <script type="module" src="assets/site-navigation.js?v=site-navigation-10"></script>
+  <script type="module" src="assets/site-navigation.js?v=site-navigation-11"></script>
   <script src="assets/tracking.js?v=tracking-1" defer></script>
 </body>
 </html>

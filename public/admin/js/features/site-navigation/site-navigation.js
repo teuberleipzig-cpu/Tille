@@ -1,4 +1,4 @@
-import { moveSitePage, normalizeSiteNavigation } from '../../../../site/js/site-navigation-model.js';
+import { moveSitePage, normalizeSiteNavigation } from '../../../../site/js/site-navigation-model.js?v=site-navigation-model-2';
 
 const PATH = 'public/site/data/site-navigation.json';
 const root = document.getElementById('view-site-navigation');

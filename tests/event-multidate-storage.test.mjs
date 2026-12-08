@@ -150,8 +150,8 @@ test('active browser storage import chains are cache-busted including shared SEO
     assert.match(await read(file), /event-storage-model\.js\?v=event-storage-model-5/);
   }
   for (const file of ['index.html', 'event.html']) assert.match(await read(file), /event-store\.js\?v=event-store-5/);
-  assert.match(await read('public/admin/js/core/event-image-only-save.js'), /event-seo\.js\?v=event-seo-2/);
+  assert.match(await read('public/admin/js/core/event-image-only-save.js'), /event-seo\.js\?v=event-seo-3/);
   const loader = await read('public/admin/js/auto-github-load.js');
   assert.match(loader, /event-storage-admin\.js\?v=event-storage-admin-5/);
-  assert.match(loader, /event-image-only-save\.js\?v=event-image-only-save-7/);
+  assert.match(loader, /event-image-only-save\.js\?v=event-image-only-save-8/);
 });
