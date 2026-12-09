@@ -5,6 +5,7 @@ import test from 'node:test';
 import { mkdtemp, readFile, readdir, rm, writeFile, mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { createServer } from 'node:http';
 import { sanitizeHtml, decodeHtmlEntities, plainTextFromHtml, safeHttpUrl } from '../scripts/news/html-sanitize.mjs';
 import { normalizeWordPressPost, normalizeWordPressPosts, EXCERPT_LIMIT } from '../scripts/news/news-model.mjs';
 import { renderArticle, renderOverview } from '../scripts/news/news-render.mjs';
@@ -68,6 +69,54 @@ test('featured image on CMS origin remains allowed', () => { const value = post(
 test('overview generated', () => assert.match(renderOverview(published()), /class="news-list"/));
 test('article generated', () => assert.match(renderArticle(published()[0]), /<article class="news-content news-article">/));
 test('correct article href', () => assert.match(renderOverview(published()), /news\/summer-update\//));
+
+for (const route of ['/news.html', '/news/', '/news/index.html']) {
+  test(`generated article links resolve through the document base and HTTP at ${route}`, async t => {
+    const root = await temp();
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const generated = await generateNewsSite({ rawPosts: fixtures, outputRoot: root });
+    const files = new Map(await Promise.all(generated.files.map(async file =>
+      [`/${file}`, await readFile(path.join(root, file), 'utf8')])));
+    const server = createServer((request, response) => {
+      const pathname = new URL(request.url, 'http://localhost').pathname;
+      const html = files.get(pathname.endsWith('/') ? `${pathname}index.html` : pathname);
+      response.writeHead(html === undefined ? 404 : 200, { 'Content-Type': 'text/html; charset=utf-8' });
+      response.end(html ?? 'Not found');
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }));
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const documentUrl = new URL(route, origin);
+    const response = await fetch(documentUrl);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const baseURI = new URL(/<base href="([^"]+)"/.exec(html)[1], documentUrl);
+    assert.equal(baseURI.href, `${origin}/`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/www\.distillery\.de\/news\/">/);
+    const cards = [...html.matchAll(/<article class="news-card">([\s\S]*?)<\/article>/g)];
+    assert.equal(cards.length, 3);
+    for (const [index, card] of cards.entries()) {
+      const post = generated.posts[index];
+      assert.match(post.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      const selectors = [/<h2><a href="([^"]+)"/, /<a class="news-more" href="([^"]+)"/];
+      if (post.featuredImage) selectors.push(/<a class="news-card-image" href="([^"]+)"/);
+      for (const selector of selectors) {
+        const href = selector.exec(card[1])?.[1];
+        assert.ok(href, `${post.slug}: ${selector}`);
+        const target = new URL(href, baseURI);
+        assert.equal(target.href, `${origin}/news/${post.slug}/`);
+        const articleResponse = await fetch(target);
+        assert.equal(articleResponse.status, 200);
+        const article = await articleResponse.text();
+        assert.ok(article.includes(`<link rel="canonical" href="https://www.distillery.de/news/${post.slug}/">`));
+        const articleBase = new URL(/<base href="([^"]+)"/.exec(article)[1], target);
+        const back = new URL(/<a class="news-back" href="([^"]+)"/.exec(article)[1], articleBase);
+        assert.equal(back.href, `${origin}/news/`);
+        assert.equal((await fetch(back)).status, 200);
+      }
+    }
+  });
+}
 test('correct canonical', () => assert.match(renderArticle(published()[0]), /https:\/\/www\.distillery\.de\/news\/summer-update\//));
 test('correct article title', () => assert.match(renderArticle(published()[0]), /Distillery – Summer &amp; Update/));
 test('correct meta description', () => assert.match(renderArticle(published()[0]), /content="Neues aus der Distillery Leipzig\."/));

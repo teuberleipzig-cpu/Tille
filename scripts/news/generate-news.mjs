@@ -26,7 +26,7 @@ export async function generateNewsSite({ rawPosts = [], outputRoot, sourceOrigin
   const root = path.resolve(outputRoot);
   const posts = normalizeWordPressPosts(rawPosts, { sourceOrigin });
   const files = new Map([
-    ['news/index.html', renderOverview(posts, { depth: 1, articlePrefix: '' })],
+    ['news/index.html', renderOverview(posts, { depth: 1, articlePrefix: 'news/' })],
     ['news.html', renderOverview(posts, { depth: 0, articlePrefix: 'news/' })],
     ...posts.map(post => [`news/${post.slug}/index.html`, renderArticleImpl(post)])
   ]);
