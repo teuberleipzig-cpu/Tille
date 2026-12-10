@@ -1,5 +1,7 @@
 # P3 Final Pre-Live Audit
 
+> Nachtrag 2026-12-10 (LEGAL-P1): Dieser Bericht dokumentiert P3 vom 2026-10-08. Die damaligen SHAs, Testergebnisse, Trello-Aussagen und nicht ausgeführten E2Es bleiben unverändert. P3/P4 und spätere UI-Pakete sind inzwischen auf Staging integriert; der dokumentierte Feedbackweg führt über Nextcloud Deck. Heutiger Status und offene Gates: [Go-Live-Checkliste](../GO_LIVE_REMAINING_CHECKLIST.md) und [Legal-/Privacy-Prüfliste](../LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md). Der spätere UI1-Navigationsfokus-Fix ist vom historischen Suchfeld-Fokusfall zu unterscheiden. Keine rechtliche oder Livefreigabe.
+
 Auditdatum: 2026-10-08. Scope: Code-only, Remote GET/read-only und lokale Tests.
 Keine rechtliche Abnahme, kein Sicherheitszertifikat und keine Livefreigabe.
 Operativer Status: P3-Fixes lokal geprüft; Draft-PR/Exact-head-CI werden im PR nachgewiesen.

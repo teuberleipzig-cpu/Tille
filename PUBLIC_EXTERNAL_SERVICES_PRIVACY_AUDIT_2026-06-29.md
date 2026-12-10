@@ -1,5 +1,7 @@
 # Public External Services / Privacy Audit – 2026-06-29
 
+> Nachtrag 2026-12-10 (LEGAL-P1): Historische Evidenz einschließlich P1-Nachtrag; damalige Testergebnisse und Trello-Aussagen bleiben unverändert. Der dokumentierte Feedbackweg führt inzwischen über Nextcloud Deck. Aktuelle Fakten und offene Prüfungen: [Legal-/Privacy-Prüfliste](LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md) und [Go-Live-Checkliste](GO_LIVE_REMAINING_CHECKLIST.md). Die inzwischen lokale Contact-Karte und normalen Footerlinks ersetzen keine Prüfung bestehender Medien-Embeds oder CMS-Bilder. Keine rechtliche Freigabe.
+
 Status: Repo-basierter Audit. Kein Browser-Test, kein LIVE-Test, keine Rechtsberatung.
 
 ## Geprüfte Dateien

@@ -1,5 +1,7 @@
 # Public Pre-Live Audit – 2026-06-29
 
+> Nachtrag 2026-12-10 (LEGAL-P1): Die unten verlinkte P3-Prüfung ist ebenfalls ein historischer Nachweis. Operative Quellen sind die [Go-Live-Checkliste](GO_LIVE_REMAINING_CHECKLIST.md) und [Legal-/Privacy-Prüfliste](LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md), einschließlich aktuellem Nextcloud-Feedbackweg. Historische Inhalte, Testergebnisse und SHAs bleiben unverändert; keine heutige oder rechtliche Freigabe daraus ableiten.
+
 > HISTORICAL / SUPERSEDED (2026-10-08): Dieser frühere Stand ist keine aktuelle
 > Freigabe- oder Aufgabenliste. Operative Quelle: [P3 Final Pre-Live Audit](docs/PRELIVE_P3_FINAL_AUDIT.md)
 > und [aktuelle Go-Live-Checkliste](GO_LIVE_REMAINING_CHECKLIST.md). Historische Aussagen bleiben unten unverändert.

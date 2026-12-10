@@ -44,13 +44,24 @@ test('disabled tracking performs neither beacon nor fetch nor listener registrat
 });
 
 test('privacy remains a draft with factual pipeline and disabled tracking', () => {
-  for(const fact of ['Arbeitsstand','FormSubmit','distillery.feedback@gmail.com','Google Apps Script','Trello',
+  for(const fact of ['Arbeitsstand','FormSubmit','distillery.feedback@gmail.com','Google Apps Script','Nextcloud-Deck-Board','Nextcloud Deck samt Hosting und Betrieb bleibt offen',
     'technisch deaktiviert','keine Trackingevents versendet','rechtliche und organisatorische Prüfung']) assert.ok(privacy.includes(fact),fact);
-  assert.doesNotMatch(privacy,/nicht personenbezogenes Nutzungs-Tracking geplant/);
+  assert.doesNotMatch(privacy,/nicht personenbezogenes Nutzungs-Tracking geplant|Trello/i);
   const checklist=read('LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md');
-  for(const open of ['Finale rechtliche Prüfung von FormSubmit','Gmail-/Google-Verarbeitung','Apps-Script-Verarbeitung','Trello-Verarbeitung','Löschprozess']) {
+  for(const open of ['Finale rechtliche Prüfung von FormSubmit','Gmail-/Google-Verarbeitung','Apps-Script-Verarbeitung','Nextcloud-Deck-Verarbeitung einschließlich tatsächlichem Betreiber, Hosting und Betrieb','Rechtsgrundlagen','Berechtigte Personen','Aufbewahrungsfristen','Löschprozesse','Auftragsverarbeitung','Awareness- und Sicherheitsmeldungen']) {
     assert.match(checklist,new RegExp('\\[ \\] '+open));
   }
+});
+
+test('public feedback privacy excludes internal configuration and unconfirmed retention claims', () => {
+  const feedback=privacy.match(/<h2>Feedback-Formular<\/h2>([\s\S]*?)<h2>Tracking und Analyse<\/h2>/)[1];
+  assert.doesNotMatch(feedback,/klaus\.distillery\.de|Board\s*29|(?:Board|Stack|Label)[- ]?IDs?|14\s*Tage/i);
+  assert.match(feedback,/berechtigte Personen und Zugriffe/);
+  assert.match(feedback,/Umgang mit Awareness- und Sicherheitsmeldungen/);
+  assert.match(feedback,/keine rechtliche Freigabe/);
+  const checklist=read('LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md');
+  assert.match(checklist,/keine Löschfrist und keine bestätigte Aufbewahrungsfrist/);
+  assert.match(checklist,/frühere Nutzerbestätigung, kein unmittelbar im Website-Repository ausführbarer Nachweis/);
 });
 
 test('tracked active website/config files contain no old feedback address', () => {
