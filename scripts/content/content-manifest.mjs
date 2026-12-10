@@ -29,6 +29,12 @@ const rules = [
     'impressum.html', '404.html', 'resident-releases.html',
     'robots.txt', 'robots.staging.txt', 'robots.live.txt', 'sitemap.live.xml', 'package.json'].map(exact => ({
     id: `code:${exact}`, classification: 'CODE', exact, owners: ['repository-code-review']
+  })),
+  // Explicit root legal/audit documentation; no general Markdown exception.
+  ...['GO_LIVE_REMAINING_CHECKLIST.md', 'LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md',
+    'PUBLIC_EXTERNAL_SERVICES_PRIVACY_AUDIT_2026-06-29.md',
+    'PUBLIC_PRELIVE_AUDIT_2026-06-29.md'].map(exact => ({
+    id: `code:${exact}`, classification: 'CODE', exact, owners: ['repository-code-review']
   }))
 ];
 

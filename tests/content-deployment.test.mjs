@@ -60,11 +60,30 @@ for (const name of ['dates.html', 'contact.html', 'feedback.html', 'feedback-tha
   });
 }
 
+for (const name of ['GO_LIVE_REMAINING_CHECKLIST.md', 'LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md',
+  'PUBLIC_EXTERNAL_SERVICES_PRIVACY_AUDIT_2026-06-29.md',
+  'PUBLIC_PRELIVE_AUDIT_2026-06-29.md']) {
+  test(`explicit root legal document remains code-owned: ${name}`, async t => {
+    const rule = classifyContentPath(name);
+    assert.equal(rule?.classification, 'CODE');
+    assert.equal(rule.exact, name);
+    const { root, entry } = await repo(t);
+    const base = fixtureCommit(root, [entry('index.html')]);
+    const added = fixtureCommit(root, [entry('index.html'), entry(name)], base.commit);
+    const modified = fixtureCommit(root, [entry('index.html'), entry(name, 'updated documentation')], added.commit);
+    const deleted = fixtureCommit(root, [entry('index.html')], modified.commit);
+    for (const [beforeSha, codeSha] of [[base.commit, added.commit], [added.commit, modified.commit], [modified.commit, deleted.commit]]) {
+      assert.deepEqual(assertNoLegacyContentWrite({ repoRoot: root, beforeSha, codeSha }), { changedFiles: 1, valid: true });
+    }
+  });
+}
+
 for (const name of ['public/events/data/months/2026-09.json', 'events/event/index.html', 'public/events/media/shared/x.jpg',
   'public/residents/data/residents.json', 'public/residents/media/x/photos/x.jpg', 'public/gallery/data/gallery.json',
   'public/site/data/site-navigation.json', 'news/item/index.html', 'sitemap.xml', 'public/residents/data/recovery.txt',
   'residents/fixture/index.html', 'news.html', 'news/index.html', 'public/gallery/media/fixture/image.jpg', 'unknown.json',
-  'unknown.html', 'contact.html.bak', 'contact/index.html', 'feedback-preview.html']) {
+  'unknown.html', 'contact.html.bak', 'contact/index.html', 'feedback-preview.html', 'unknown.md',
+  'GO_LIVE_REMAINING_CHECKLIST.md.bak', 'LEGAL_PRIVACY_REVIEW_INFO_NEEDED.md/child']) {
   test(`legacy content additions/modifications/deletions blocked: ${name}`, async t => {
     const { root, entry } = await repo(t);
     const base = fixtureCommit(root, [entry('index.html')]);
