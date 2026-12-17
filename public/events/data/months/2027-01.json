@@ -238,12 +238,12 @@
         {
           "label": "PVLLN",
           "genre": "",
+          "items": []
+        },
+        {
+          "label": "UP",
+          "genre": "",
           "items": [
-            {
-              "name": "Submod",
-              "info": "vaertism, Daydream Records, INAR",
-              "link": ""
-            },
             {
               "name": "TRAXX JR",
               "info": "",
@@ -255,19 +255,28 @@
               "link": ""
             },
             {
-              "name": "Lucie",
+              "name": "Dilivius Lenni",
+              "info": "",
+              "link": ""
+            },
+            {
+              "name": "Birne",
               "info": "...",
               "link": ""
-            }
-          ]
-        },
-        {
-          "label": "UP",
-          "genre": "",
-          "items": [
+            },
             {
-              "name": "Super Flu",
-              "info": "",
+              "name": "Submod",
+              "info": "Distillery, vaertism, Daydream Records",
+              "link": ""
+            },
+            {
+              "name": "Chocolate Grinder",
+              "info": "...",
+              "link": ""
+            },
+            {
+              "name": "Yamour",
+              "info": "Hardwax",
               "link": ""
             }
           ]
@@ -277,18 +286,8 @@
           "genre": "",
           "items": [
             {
-              "name": "V:Sonntag",
-              "info": "",
-              "link": ""
-            },
-            {
-              "name": "Alba Acab",
-              "info": "",
-              "link": ""
-            },
-            {
-              "name": "DJ Ritalino",
-              "info": "...",
+              "name": "MASCHA",
+              "info": "MUSTER / CURA Berlin",
               "link": ""
             },
             {
@@ -297,8 +296,13 @@
               "link": ""
             },
             {
-              "name": "MASCHA",
+              "name": "DJ Ritalino",
               "info": "...",
+              "link": ""
+            },
+            {
+              "name": "Alba Acab",
+              "info": "",
               "link": ""
             }
           ]
