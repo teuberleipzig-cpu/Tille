@@ -93,7 +93,18 @@
       "moreUrl": "",
       "imageUrl": "",
       "description": "",
-      "sections": []
+      "sections": [
+        {
+          "label": "UP",
+          "genre": "",
+          "items": []
+        },
+        {
+          "label": "DOWN",
+          "genre": "",
+          "items": []
+        }
+      ]
     },
     {
       "id": "fm-702d0aea-4c8e-449d-86ba-7fd201a48e92",
