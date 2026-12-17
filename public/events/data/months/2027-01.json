@@ -284,7 +284,23 @@
       "moreUrl": "",
       "imageUrl": "",
       "description": "",
-      "sections": []
+      "sections": [
+        {
+          "label": "PVLLN",
+          "genre": "",
+          "items": []
+        },
+        {
+          "label": "UP",
+          "genre": "",
+          "items": []
+        },
+        {
+          "label": "DOWN",
+          "genre": "",
+          "items": []
+        }
+      ]
     },
     {
       "id": "fm-286f9c78-61b3-204c-830c-61c5f71fcbb6",
