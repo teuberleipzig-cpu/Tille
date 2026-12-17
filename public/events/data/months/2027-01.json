@@ -9,7 +9,40 @@
       "moreUrl": "",
       "imageUrl": "",
       "description": "",
-      "sections": []
+      "sections": [
+        {
+          "label": "PVLLN",
+          "genre": "",
+          "items": [
+            {
+              "name": "Kiez & Olsen & Da Wiesel",
+              "info": "...",
+              "link": ""
+            }
+          ]
+        },
+        {
+          "label": "UP",
+          "genre": "",
+          "items": []
+        },
+        {
+          "label": "DOWN",
+          "genre": "",
+          "items": [
+            {
+              "name": "Dynamic D",
+              "info": "...",
+              "link": ""
+            },
+            {
+              "name": "LA Ramazotti",
+              "info": "...",
+              "link": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "fm-c09dc884-362b-4292-97fb-61936318ff5a",
